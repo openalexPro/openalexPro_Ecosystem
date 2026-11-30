@@ -10,13 +10,13 @@ Packages checked against [STANDARD.md](https://github.com/openalexPro/openalexPr
 
 | Package | Branch | Verdict | MUST open | SHOULD open | Commit | |
 |---|---|---|---|---|---|---|
-| [openalexAPI](https://github.com/openalexPro/openalexAPI) | dev | [🔴 not compliant](openalexPro/openalexAPI/dev.md) | 1 | 1 | `2c87e04` | ecosystem |
-| [openalexAPI](https://github.com/openalexPro/openalexAPI) | main | [🔴 not compliant](openalexPro/openalexAPI/main.md) | 1 | 1 | `7f90007` | ecosystem |
+| [openalexAPI](https://github.com/openalexPro/openalexAPI) | dev | [🟢 compliant](openalexPro/openalexAPI/dev.md) | 0 | 0 | `26c8b0e` | ecosystem |
+| [openalexAPI](https://github.com/openalexPro/openalexAPI) | main | [🟢 compliant](openalexPro/openalexAPI/main.md) | 0 | 0 | `2efaaba` | ecosystem |
 | [openalexConvert](https://github.com/openalexPro/openalexConvert) | dev | [🟡 compliant](openalexPro/openalexConvert/dev.md) | 0 | 1 | `b32af4a` | ecosystem |
 | [openalexConvert](https://github.com/openalexPro/openalexConvert) | main | [🟡 compliant](openalexPro/openalexConvert/main.md) | 0 | 1 | `ee92fc3` | ecosystem |
 | [openalexImportZenodo](https://github.com/openalexPro/openalexImportZenodo) | dev | [🟡 compliant](openalexPro/openalexImportZenodo/dev.md) | 0 | 1 | `55fa6eb` | ecosystem |
 | [openalexImportZenodo](https://github.com/openalexPro/openalexImportZenodo) | main | [⚪ error](openalexPro/openalexImportZenodo/main.md) |  |  | `63954f2` | ecosystem |
-| [openalexPro](https://github.com/openalexPro/openalexPro) | dev | [🔴 not compliant](openalexPro/openalexPro/dev.md) | 2 | 1 | `a6981a0` | ecosystem |
+| [openalexPro](https://github.com/openalexPro/openalexPro) | dev | [🟢 compliant](openalexPro/openalexPro/dev.md) | 0 | 0 | `2a7805d` | ecosystem |
 | [openalexPro](https://github.com/openalexPro/openalexPro) | main | [🔴 not compliant](openalexPro/openalexPro/main.md) | 2 | 1 | `b3e681f` | ecosystem |
 | [openalexSnapshot](https://github.com/openalexPro/openalexSnapshot) | dev | [🔴 not compliant](openalexPro/openalexSnapshot/dev.md) | 1 | 1 | `d8e1d9d` | ecosystem |
 | [openalexSnapshot](https://github.com/openalexPro/openalexSnapshot) | main | [🔴 not compliant](openalexPro/openalexSnapshot/main.md) | 1 | 1 | `1d01985` | ecosystem |

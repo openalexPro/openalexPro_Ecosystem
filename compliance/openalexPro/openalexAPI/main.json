@@ -1,18 +1,18 @@
 {
   "meta": {
     "package": "openalexAPI",
-    "version": "0.1.1",
+    "version": "0.1.5",
     "repo": "openalexPro/openalexAPI",
     "ref": "main",
-    "commit": "7f900078eb08c207a2e37177206f287602eacd9f",
+    "commit": "2efaaba4cb659f98b805e535162d878287b9c42f",
     "standard": "0.1",
     "checker": "0.1.0",
     "kind": "consumer",
     "prefix": null,
     "corpus": "not a writer or transformer: no corpus built",
-    "must_open": 1,
-    "should_open": 1,
-    "verdict": "not compliant"
+    "must_open": 0,
+    "should_open": 0,
+    "verdict": "compliant"
   },
   "results": [
     {
@@ -228,16 +228,16 @@
     {
       "rule": "P2",
       "level": "MUST",
-      "status": "fail",
-      "evidence": "uses openalexPro without a version floor",
-      "fix": "declare `openalexPro (>= x.y.z)` in Imports"
+      "status": "n/a",
+      "evidence": "does not use openalexPro",
+      "fix": ""
     },
     {
       "rule": "P2a",
       "level": "SHOULD",
-      "status": "fail",
-      "evidence": "no `Config/openalexPro/standard`",
-      "fix": "add `Config/openalexPro/standard: 0.1`"
+      "status": "pass",
+      "evidence": "standard 0.1",
+      "fix": ""
     },
     {
       "rule": "P3",
@@ -306,7 +306,7 @@
       "rule": "A1",
       "level": "MUST",
       "status": "manual",
-      "evidence": "review writes for targets inside the input corpus: `R/corpus.R:39`, `R/corpus.R:49`, `R/corpus.R:287`",
+      "evidence": "review writes for targets inside the input corpus: `R/corpus.R:48`, `R/corpus.R:58`, `R/corpus.R:61`, `R/corpus.R:435`",
       "fix": ""
     },
     {
