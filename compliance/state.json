@@ -1,100 +1,100 @@
 {
   "openalexPro/openalexAPI@dev": {
-    "commit": "26c8b0e26c59278afd045e350785597e43342829",
-    "standard": "257cb29b522b42cd5631467be6bd726c7d84e8fd",
-    "checker": "6526041b23aba476885c63af74c91d2ac69ec826",
-    "deps": "2a7805d752e7-26c8b0e26c59",
+    "commit": "ced67e0d074a8990b8b1c978a418398d3f2879fb",
+    "standard": "2085b62e6a3e32e3d47d92e179a388e75df3a0dd",
+    "checker": "c98847cc3feb145fe84b2c1d7322cf8628707175",
+    "deps": "2d78c8877271-ced67e0d074a",
     "verdict": "compliant"
   },
   "openalexPro/openalexAPI@main": {
-    "commit": "2efaaba4cb659f98b805e535162d878287b9c42f",
-    "standard": "257cb29b522b42cd5631467be6bd726c7d84e8fd",
-    "checker": "6526041b23aba476885c63af74c91d2ac69ec826",
-    "deps": "b3e681fbd42e-2efaaba4cb65",
+    "commit": "b0b9901e55462c34080853a1f0c9f8a8a1e4d97e",
+    "standard": "2085b62e6a3e32e3d47d92e179a388e75df3a0dd",
+    "checker": "c98847cc3feb145fe84b2c1d7322cf8628707175",
+    "deps": "853f6de57333-b0b9901e5546",
     "verdict": "compliant"
   },
   "openalexPro/openalexConvert@dev": {
     "commit": "b32af4acebaa1273399a2e6f9924d745e2ef58c2",
-    "standard": "257cb29b522b42cd5631467be6bd726c7d84e8fd",
-    "checker": "6526041b23aba476885c63af74c91d2ac69ec826",
-    "deps": "2a7805d752e7-26c8b0e26c59",
+    "standard": "2085b62e6a3e32e3d47d92e179a388e75df3a0dd",
+    "checker": "c98847cc3feb145fe84b2c1d7322cf8628707175",
+    "deps": "2d78c8877271-ced67e0d074a",
     "verdict": "compliant"
   },
   "openalexPro/openalexConvert@main": {
     "commit": "ee92fc31f9f576b79972b0c702805734db0d9cb7",
-    "standard": "257cb29b522b42cd5631467be6bd726c7d84e8fd",
-    "checker": "6526041b23aba476885c63af74c91d2ac69ec826",
-    "deps": "b3e681fbd42e-2efaaba4cb65",
+    "standard": "2085b62e6a3e32e3d47d92e179a388e75df3a0dd",
+    "checker": "c98847cc3feb145fe84b2c1d7322cf8628707175",
+    "deps": "853f6de57333-b0b9901e5546",
     "verdict": "compliant"
   },
   "openalexPro/openalexImportZenodo@dev": {
-    "commit": "55fa6eb328c35b8c1983602354de5bd5ae182947",
-    "standard": "257cb29b522b42cd5631467be6bd726c7d84e8fd",
-    "checker": "6526041b23aba476885c63af74c91d2ac69ec826",
-    "deps": "2a7805d752e7-26c8b0e26c59",
+    "commit": "a155acc8cb078b350664ad80f6683e3ac7783ca6",
+    "standard": "2085b62e6a3e32e3d47d92e179a388e75df3a0dd",
+    "checker": "c98847cc3feb145fe84b2c1d7322cf8628707175",
+    "deps": "2d78c8877271-ced67e0d074a",
     "verdict": "compliant"
   },
   "openalexPro/openalexImportZenodo@main": {
     "commit": "63954f2094b9bc1480dfce78d7cebd5ee6773af3",
-    "standard": "257cb29b522b42cd5631467be6bd726c7d84e8fd",
-    "checker": "6526041b23aba476885c63af74c91d2ac69ec826",
-    "deps": "b3e681fbd42e-2efaaba4cb65",
+    "standard": "2085b62e6a3e32e3d47d92e179a388e75df3a0dd",
+    "checker": "c98847cc3feb145fe84b2c1d7322cf8628707175",
+    "deps": "853f6de57333-b0b9901e5546",
     "verdict": "error"
   },
   "openalexPro/openalexPro@dev": {
-    "commit": "2a7805d752e7e583d57405fd2076515b2a366394",
-    "standard": "257cb29b522b42cd5631467be6bd726c7d84e8fd",
-    "checker": "6526041b23aba476885c63af74c91d2ac69ec826",
-    "deps": "2a7805d752e7-26c8b0e26c59",
+    "commit": "2d78c8877271965415c6be65649772b12be83e10",
+    "standard": "2085b62e6a3e32e3d47d92e179a388e75df3a0dd",
+    "checker": "c98847cc3feb145fe84b2c1d7322cf8628707175",
+    "deps": "2d78c8877271-ced67e0d074a",
     "verdict": "compliant"
   },
   "openalexPro/openalexPro@main": {
-    "commit": "b3e681fbd42e63fe19b1bbdb46f6f5ef21e0284a",
-    "standard": "257cb29b522b42cd5631467be6bd726c7d84e8fd",
-    "checker": "6526041b23aba476885c63af74c91d2ac69ec826",
-    "deps": "b3e681fbd42e-2efaaba4cb65",
-    "verdict": "not compliant"
+    "commit": "853f6de573338f5af6819efa39ab10e1868aa21d",
+    "standard": "2085b62e6a3e32e3d47d92e179a388e75df3a0dd",
+    "checker": "c98847cc3feb145fe84b2c1d7322cf8628707175",
+    "deps": "853f6de57333-b0b9901e5546",
+    "verdict": "compliant"
   },
   "openalexPro/openalexSnapshot@dev": {
     "commit": "d8e1d9de7506f52fe31a038aa1df4420535610c8",
-    "standard": "257cb29b522b42cd5631467be6bd726c7d84e8fd",
-    "checker": "6526041b23aba476885c63af74c91d2ac69ec826",
-    "deps": "2a7805d752e7-26c8b0e26c59",
+    "standard": "2085b62e6a3e32e3d47d92e179a388e75df3a0dd",
+    "checker": "c98847cc3feb145fe84b2c1d7322cf8628707175",
+    "deps": "2d78c8877271-ced67e0d074a",
     "verdict": "not compliant"
   },
   "openalexPro/openalexSnapshot@main": {
     "commit": "1d01985231be0032f3f81360252667d2cecf7645",
-    "standard": "257cb29b522b42cd5631467be6bd726c7d84e8fd",
-    "checker": "6526041b23aba476885c63af74c91d2ac69ec826",
-    "deps": "b3e681fbd42e-2efaaba4cb65",
+    "standard": "2085b62e6a3e32e3d47d92e179a388e75df3a0dd",
+    "checker": "c98847cc3feb145fe84b2c1d7322cf8628707175",
+    "deps": "853f6de57333-b0b9901e5546",
     "verdict": "not compliant"
   },
   "openalexPro/openalexSnowball@dev": {
     "commit": "d630a0238780eb74097d7f3db7c79417da61ebee",
-    "standard": "257cb29b522b42cd5631467be6bd726c7d84e8fd",
-    "checker": "6526041b23aba476885c63af74c91d2ac69ec826",
-    "deps": "2a7805d752e7-26c8b0e26c59",
+    "standard": "2085b62e6a3e32e3d47d92e179a388e75df3a0dd",
+    "checker": "c98847cc3feb145fe84b2c1d7322cf8628707175",
+    "deps": "2d78c8877271-ced67e0d074a",
     "verdict": "not compliant"
   },
   "openalexPro/openalexSnowball@main": {
     "commit": "9eb7f1a694f6fa08ecbb550d979fe51e74d27920",
-    "standard": "257cb29b522b42cd5631467be6bd726c7d84e8fd",
-    "checker": "6526041b23aba476885c63af74c91d2ac69ec826",
-    "deps": "b3e681fbd42e-2efaaba4cb65",
+    "standard": "2085b62e6a3e32e3d47d92e179a388e75df3a0dd",
+    "checker": "c98847cc3feb145fe84b2c1d7322cf8628707175",
+    "deps": "853f6de57333-b0b9901e5546",
     "verdict": "not compliant"
   },
   "openalexPro/openalexVectorComp@dev": {
     "commit": "025a87d5206224d449c9fca0331045b0fd8476a2",
-    "standard": "257cb29b522b42cd5631467be6bd726c7d84e8fd",
-    "checker": "6526041b23aba476885c63af74c91d2ac69ec826",
-    "deps": "2a7805d752e7-26c8b0e26c59",
+    "standard": "2085b62e6a3e32e3d47d92e179a388e75df3a0dd",
+    "checker": "c98847cc3feb145fe84b2c1d7322cf8628707175",
+    "deps": "2d78c8877271-ced67e0d074a",
     "verdict": "not compliant"
   },
   "openalexPro/openalexVectorComp@main": {
     "commit": "ca5f168e132e87d90065a959b754a118b99bdbf2",
-    "standard": "257cb29b522b42cd5631467be6bd726c7d84e8fd",
-    "checker": "6526041b23aba476885c63af74c91d2ac69ec826",
-    "deps": "b3e681fbd42e-2efaaba4cb65",
+    "standard": "2085b62e6a3e32e3d47d92e179a388e75df3a0dd",
+    "checker": "c98847cc3feb145fe84b2c1d7322cf8628707175",
+    "deps": "853f6de57333-b0b9901e5546",
     "verdict": "not compliant"
   }
 }

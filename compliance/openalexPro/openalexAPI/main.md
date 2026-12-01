@@ -1,7 +1,7 @@
 # Compliance report: openalexAPI
 
 - **Verdict:** 🟢 compliant (0 MUST, 0 SHOULD to fix)
-- **Package:** openalexAPI 0.1.5 &middot; [openalexPro/openalexAPI](https://github.com/openalexPro/openalexAPI) @ main 2efaaba
+- **Package:** openalexAPI 0.1.6 &middot; [openalexPro/openalexAPI](https://github.com/openalexPro/openalexAPI) @ main b0b9901
 - **Kind:** consumer
 - **Corpus:** not a writer or transformer: no corpus built
 - **Standard:** [STANDARD.md](https://github.com/openalexPro/openalexPro_Ecosystem/blob/main/STANDARD.md) 0.1 (checker openalexStandard 0.1.0)
@@ -19,7 +19,7 @@ The code cannot check these; a person has to.
 - 🟡 **L5a** (MUST): Deduplicating readers keep all partition values
 - 🟡 **L5c** (MUST): Readers accept mixed partition depths and keys
 - 🟡 **D4** (MUST): Readers work without _dataset.json
-- 🟡 **A1** (MUST): Inputs are read-only. review writes for targets inside the input corpus: `R/corpus.R:48`, `R/corpus.R:58`, `R/corpus.R:61`, `R/corpus.R:435`
+- 🟡 **A1** (MUST): Inputs are read-only. review writes for targets inside the input corpus: `R/corpus.R:53`, `R/corpus.R:64`, `R/corpus.R:67`, `R/corpus.R:486`
 - 🟡 **A2** (MUST): Accept any compliant corpus. no OpenAlex-only id patterns found; run it on a non-OpenAlex corpus
 - 🟡 **C1** (MUST): Non-OpenAlex records converted or reported
 
@@ -69,7 +69,7 @@ The code cannot check these; a person has to.
 | K1 | MUST | ⚪ n/a | applies to writer, transformer |  |
 | K2 | MUST | ⚪ n/a | applies to writer, transformer |  |
 | K4 | MUST | ⚪ n/a | applies to writer, transformer |  |
-| A1 | MUST | 🟡 manual | review writes for targets inside the input corpus: `R/corpus.R:48`, `R/corpus.R:58`, `R/corpus.R:61`, `R/corpus.R:435` |  |
+| A1 | MUST | 🟡 manual | review writes for targets inside the input corpus: `R/corpus.R:53`, `R/corpus.R:64`, `R/corpus.R:67`, `R/corpus.R:486` |  |
 | A2 | MUST | 🟡 manual | no OpenAlex-only id patterns found; run it on a non-OpenAlex corpus |  |
 | T1 | MUST | ⚪ n/a | applies to transformer |  |
 | T2 | MUST | ⚪ n/a | applies to transformer, annotator |  |

@@ -1,7 +1,7 @@
 # Compliance report: openalexPro
 
 - **Verdict:** 🟢 compliant (0 MUST, 0 SHOULD to fix)
-- **Package:** openalexPro 0.19.0.9000 &middot; [openalexPro/openalexPro](https://github.com/openalexPro/openalexPro) @ dev 2a7805d
+- **Package:** openalexPro 0.20.0.9000 &middot; [openalexPro/openalexPro](https://github.com/openalexPro/openalexPro) @ dev 2d78c88
 - **Kind:** writer (prefix `oapro`)
 - **Corpus:** built with `oapro_example_corpus()`
 - **Standard:** [STANDARD.md](https://github.com/openalexPro/openalexPro_Ecosystem/blob/main/STANDARD.md) 0.1 (checker openalexStandard 0.1.0)

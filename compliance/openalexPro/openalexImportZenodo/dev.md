@@ -1,7 +1,7 @@
 # Compliance report: openalexImportZenodo
 
 - **Verdict:** 🟡 compliant (0 MUST, 1 SHOULD to fix)
-- **Package:** openalexImportZenodo 0.0.0.9000 &middot; [openalexPro/openalexImportZenodo](https://github.com/openalexPro/openalexImportZenodo) @ dev 55fa6eb
+- **Package:** openalexImportZenodo 0.0.0.9000 &middot; [openalexPro/openalexImportZenodo](https://github.com/openalexPro/openalexImportZenodo) @ dev a155acc
 - **Kind:** writer (prefix `zenodo`)
 - **Corpus:** built with `zenodo_example_corpus()`
 - **Standard:** [STANDARD.md](https://github.com/openalexPro/openalexPro_Ecosystem/blob/main/STANDARD.md) 0.1 (checker openalexStandard 0.1.0)
@@ -18,7 +18,7 @@
 
 **Fix:** add them
 
-<a href="https://github.com/openalexPro/openalexImportZenodo/issues/new?title=Compliance%3A%20P6a%20%28SHOULD%29%20CITATION.cff%3B%20pkgdown%20site%3B%20dev%2Fmain%20branches&body=%2A%2AP6a%2A%2A%20%28SHOULD%29%3A%20CITATION.cff%3B%20pkgdown%20site%3B%20dev%2Fmain%20branches%0A-%20Found%3A%20no%20%60CITATION.cff%60%3B%20no%20pkgdown%20site%20%28%60_pkgdown.yml%60%29%0A-%20Fix%3A%20add%20them%0A-%20Rule%3A%20https%3A%2F%2Fgithub.com%2FopenalexPro%2FopenalexPro_Ecosystem%2Fblob%2Fmain%2FSTANDARD.md%236-package-requirements%0A%0AChecked%3A%20openalexImportZenodo%200.0.0.9000%20%40%20dev%2055fa6eb%2C%20STANDARD.md%200.1%2C%20openalexStandard%200.1.0%0AReport%3A%20https%3A%2F%2Fopenalexpro.github.io%2FopenalexPro_Ecosystem%2FopenalexPro%2FopenalexImportZenodo%2Fdev.html&labels=compliance" style="display:inline-block;padding:4px 12px;border:1px solid #bf8700;border-radius:6px;background:#bf8700;color:#fff;text-decoration:none;font-weight:600">Open issue</a>
+<a href="https://github.com/openalexPro/openalexImportZenodo/issues/new?title=Compliance%3A%20P6a%20%28SHOULD%29%20CITATION.cff%3B%20pkgdown%20site%3B%20dev%2Fmain%20branches&body=%2A%2AP6a%2A%2A%20%28SHOULD%29%3A%20CITATION.cff%3B%20pkgdown%20site%3B%20dev%2Fmain%20branches%0A-%20Found%3A%20no%20%60CITATION.cff%60%3B%20no%20pkgdown%20site%20%28%60_pkgdown.yml%60%29%0A-%20Fix%3A%20add%20them%0A-%20Rule%3A%20https%3A%2F%2Fgithub.com%2FopenalexPro%2FopenalexPro_Ecosystem%2Fblob%2Fmain%2FSTANDARD.md%236-package-requirements%0A%0AChecked%3A%20openalexImportZenodo%200.0.0.9000%20%40%20dev%20a155acc%2C%20STANDARD.md%200.1%2C%20openalexStandard%200.1.0%0AReport%3A%20https%3A%2F%2Fopenalexpro.github.io%2FopenalexPro_Ecosystem%2FopenalexPro%2FopenalexImportZenodo%2Fdev.html&labels=compliance" style="display:inline-block;padding:4px 12px;border:1px solid #bf8700;border-radius:6px;background:#bf8700;color:#fff;text-decoration:none;font-weight:600">Open issue</a>
 
 
 ## To review

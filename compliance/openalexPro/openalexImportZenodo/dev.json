@@ -4,7 +4,7 @@
     "version": "0.0.0.9000",
     "repo": "openalexPro/openalexImportZenodo",
     "ref": "dev",
-    "commit": "55fa6eb328c35b8c1983602354de5bd5ae182947",
+    "commit": "a155acc8cb078b350664ad80f6683e3ac7783ca6",
     "standard": "0.1",
     "checker": "0.1.0",
     "kind": "writer",

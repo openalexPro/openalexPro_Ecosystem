@@ -1,10 +1,10 @@
 {
   "meta": {
     "package": "openalexPro",
-    "version": "0.19.0.9000",
+    "version": "0.20.0.9000",
     "repo": "openalexPro/openalexPro",
     "ref": "dev",
-    "commit": "2a7805d752e7e583d57405fd2076515b2a366394",
+    "commit": "2d78c8877271965415c6be65649772b12be83e10",
     "standard": "0.1",
     "checker": "0.1.0",
     "kind": "writer",

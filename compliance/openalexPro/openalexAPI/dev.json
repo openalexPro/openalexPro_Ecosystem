@@ -1,10 +1,10 @@
 {
   "meta": {
     "package": "openalexAPI",
-    "version": "0.1.5.9000",
+    "version": "0.1.6.9000",
     "repo": "openalexPro/openalexAPI",
     "ref": "dev",
-    "commit": "26c8b0e26c59278afd045e350785597e43342829",
+    "commit": "ced67e0d074a8990b8b1c978a418398d3f2879fb",
     "standard": "0.1",
     "checker": "0.1.0",
     "kind": "consumer",
@@ -306,7 +306,7 @@
       "rule": "A1",
       "level": "MUST",
       "status": "manual",
-      "evidence": "review writes for targets inside the input corpus: `R/corpus.R:48`, `R/corpus.R:58`, `R/corpus.R:61`, `R/corpus.R:435`",
+      "evidence": "review writes for targets inside the input corpus: `R/corpus.R:53`, `R/corpus.R:64`, `R/corpus.R:67`, `R/corpus.R:486`",
       "fix": ""
     },
     {

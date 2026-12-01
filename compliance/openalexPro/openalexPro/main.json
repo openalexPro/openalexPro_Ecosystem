@@ -1,46 +1,46 @@
 {
   "meta": {
     "package": "openalexPro",
-    "version": "0.19.0",
+    "version": "0.20.0",
     "repo": "openalexPro/openalexPro",
     "ref": "main",
-    "commit": "b3e681fbd42e63fe19b1bbdb46f6f5ef21e0284a",
+    "commit": "853f6de573338f5af6819efa39ab10e1868aa21d",
     "standard": "0.1",
     "checker": "0.1.0",
     "kind": "writer",
     "prefix": "oapro",
-    "corpus": "no example corpus (P7)",
-    "must_open": 2,
-    "should_open": 1,
-    "verdict": "not compliant"
+    "corpus": "built with `oapro_example_corpus()`",
+    "must_open": 0,
+    "should_open": 0,
+    "verdict": "compliant"
   },
   "results": [
     {
       "rule": "L1",
       "level": "MUST",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "1 Parquet file(s)",
       "fix": ""
     },
     {
       "rule": "L2",
       "level": "MUST",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "1 `query=` partition(s)",
       "fix": ""
     },
     {
       "rule": "L3",
       "level": "MUST",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "",
       "fix": ""
     },
     {
       "rule": "L4",
       "level": "MUST",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "",
       "fix": ""
     },
     {
@@ -53,8 +53,8 @@
     {
       "rule": "L5b",
       "level": "MUST",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "",
       "fix": ""
     },
     {
@@ -67,64 +67,64 @@
     {
       "rule": "S1",
       "level": "MUST",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "1 works file(s)",
       "fix": ""
     },
     {
       "rule": "S2",
       "level": "MUST",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "names and top-level types (nested fields not checked)",
       "fix": ""
     },
     {
       "rule": "S3",
       "level": "SHOULD",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "",
       "fix": ""
     },
     {
       "rule": "S5",
       "level": "MUST",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "no extra columns",
       "fix": ""
     },
     {
       "rule": "S5a",
       "level": "MUST",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "reserved: `abstract`, `citation`, `page` (meaning not checked)",
       "fix": ""
     },
     {
       "rule": "S6",
       "level": "MUST",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "",
       "fix": ""
     },
     {
       "rule": "D1",
       "level": "MUST",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "",
       "fix": ""
     },
     {
       "rule": "D2",
       "level": "MUST",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "",
       "fix": ""
     },
     {
       "rule": "D3",
       "level": "MUST",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "",
       "fix": ""
     },
     {
@@ -137,64 +137,64 @@
     {
       "rule": "D5",
       "level": "MUST",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "sha256:e98e3371e17f5c3ad95088001ba755d380ab0e9b1bf39c3f72306d1348b31784",
       "fix": ""
     },
     {
       "rule": "Q1",
       "level": "MUST",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "",
       "fix": ""
     },
     {
       "rule": "Q2",
       "level": "SHOULD",
       "status": "manual",
-      "evidence": "review: _query.json is enough to repeat the download",
+      "evidence": "is `_query.json` enough to repeat the download? (review)",
       "fix": ""
     },
     {
       "rule": "Q3",
       "level": "SHOULD",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "",
       "fix": ""
     },
     {
       "rule": "Q4",
       "level": "MUST",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "present in the delivered corpus",
       "fix": ""
     },
     {
       "rule": "I1",
       "level": "MUST",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "2 OpenAlex ids",
       "fix": ""
     },
     {
       "rule": "I2",
       "level": "MUST",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "n/a",
+      "evidence": "only OpenAlex ids",
       "fix": ""
     },
     {
       "rule": "I3",
       "level": "MUST",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "`https://openalex.org/<id>`",
       "fix": ""
     },
     {
       "rule": "I4",
       "level": "SHOULD",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "",
       "fix": ""
     },
     {
@@ -207,8 +207,8 @@
     {
       "rule": "I6",
       "level": "SHOULD",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "",
       "fix": ""
     },
     {
@@ -235,9 +235,9 @@
     {
       "rule": "P2a",
       "level": "SHOULD",
-      "status": "fail",
-      "evidence": "no `Config/openalexPro/standard`",
-      "fix": "add `Config/openalexPro/standard: 0.1`"
+      "status": "pass",
+      "evidence": "standard 0.1",
+      "fix": ""
     },
     {
       "rule": "P3",
@@ -249,9 +249,9 @@
     {
       "rule": "P4",
       "level": "MUST",
-      "status": "fail",
-      "evidence": "no test calls `openalexAPI::prepare_corpus()`",
-      "fix": "add one on the example corpus (P7)"
+      "status": "pass",
+      "evidence": "test: testthat/test-031-ecosystem_standard.R:12",
+      "fix": ""
     },
     {
       "rule": "P6",
@@ -270,9 +270,9 @@
     {
       "rule": "P7",
       "level": "MUST",
-      "status": "fail",
-      "evidence": "no `oapro_example_corpus()` exported",
-      "fix": "export it: writes a small compliant corpus offline, returns the corpus folder"
+      "status": "pass",
+      "evidence": "`oapro_example_corpus()`",
+      "fix": ""
     },
     {
       "rule": "P7a",
@@ -284,22 +284,22 @@
     {
       "rule": "K1",
       "level": "MUST",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "1 link file(s)",
       "fix": ""
     },
     {
       "rule": "K2",
       "level": "MUST",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "",
       "fix": ""
     },
     {
       "rule": "K4",
       "level": "MUST",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "0 outside end(s), all DOI/URL/`<scheme>:`",
       "fix": ""
     },
     {
@@ -368,10 +368,17 @@
     {
       "rule": "API",
       "level": "MUST",
-      "status": "not verified",
-      "evidence": "no example corpus (P7)",
+      "status": "pass",
+      "evidence": "`prepare_corpus()` builds the database",
       "fix": ""
     }
   ],
-  "provenance": null
+  "provenance": [
+    {
+      "level": 0,
+      "path": ".",
+      "writer": "openalexPro",
+      "checksum": null
+    }
+  ]
 }
