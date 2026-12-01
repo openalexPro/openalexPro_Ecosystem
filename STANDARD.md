@@ -180,6 +180,7 @@ track a corpus for changes (e.g. `targets`) should track `_dataset.json` (its
   | `zenodo` | openalexImportZenodo | writer |
   | `iisd` | openalexImportIISD (planned) | writer |
   | `zotero` | openalexImportZotero (planned) | writer |
+  | `overton` | openalexImportOverton | writer |
   | `snowball` | openalexSnowball | transformer |
   | `snapshot` | openalexSnapshot | transformer |
   | `vectorcomp` | openalexVectorComp | annotator |

@@ -36,5 +36,6 @@ openalexVectorComp	git@github.com:openalexPro/openalexVectorComp.git	dev	r-packa
 openalexAPI	git@github.com:openalexPro/openalexAPI.git	dev	r-package
 openalexImportPolicy	git@github.com:openalexPro/openalexImportPolicy.git	dev	r-package
 openalexImportZenodo	git@github.com:openalexPro/openalexImportZenodo.git	dev	r-package
+openalexImportOverton	git@github.com:openalexPro/openalexImportOverton.git	dev	r-package
 dot-github	git@github.com:openalexPro/.github.git	main	support
 openalexpro.github.io	git@github.com:openalexPro/openalexpro.github.io.git	main	support
