@@ -2,7 +2,7 @@
 
 How this directory is organised, and how to work across the packages in it.
 
-**Last updated:** 2026-11-27
+**Last updated:** 2026-12-01
 
 ---
 
@@ -16,7 +16,7 @@ The same manifest also carries two non-package **support** repositories — see
 Submodules were considered and rejected. They earn their keep when a superproject's
 job is to record *known-good combinations* of pinned release tags. That is not what
 this directory is for — it is a workspace for active, parallel development across
-seven independently released, independently DOI-archived packages. In that setting
+eight independently released packages (DOI-archived once public). In that setting
 submodules cost more than they return:
 
 * every package commit needs a second superproject commit to bump the pointer, or the
@@ -53,8 +53,12 @@ package whose `Imports:` pins tested minimums — not a git superproject.
 ├── openalexAPI/                │  (beta; on r-universe since 0.1.6)
 ├── openalexImportPolicy/       │  (private; formerly cnp)
 ├── openalexImportZenodo/       ┘  (alpha at most; public, not on r-universe)
-├── openalexStemCheck/          not a git repository (see below)
-├── openalexASReview/           no remote; slated for retirement (see below)
+│
+├── openalexImportIISD/         design only (APPROACH.md), no repository yet, ignored
+├── openalexImportZotero/       design only (APPROACH.md), no repository yet, ignored
+├── pkg/openalexStandard/       tracked here: the standard's checks (on r-universe)
+├── compliance/                 tracked here: published compliance reports
+├── STANDARD.md                 tracked here: the corpus and package standard
 │
 ├── dot-github/                 clone of the org's .github repo (support)
 └── openalexpro.github.io/      clone of the Pages landing page (support)
@@ -151,8 +155,9 @@ untouched, so it is safe to re-run at any time.
 ### Remote URLs
 
 The manifest uses **SSH** throughout, so pushes do not prompt. Some existing local
-clones still use HTTPS remotes — `openalexPro` is SSH; the other R packages and both
-support repositories are HTTPS. Only `make clone` reads the `url` column, so the
+clones still use HTTPS remotes — `openalexPro`, `openalexAPI`, `openalexImportPolicy`
+and `openalexImportZenodo` are SSH; `openalexSnapshot`, `openalexConvert`,
+`openalexSnowball`, `openalexVectorComp` and both support repositories are HTTPS. Only `make clone` reads the `url` column, so the
 mismatch is harmless day to day.
 
 To normalise an existing clone (a change inside that package, so do it deliberately):
@@ -199,20 +204,23 @@ unpushed commits, never-pushed branches, stashes and broken worktrees. Running i
 
 Run it before any restructuring, and periodically otherwise.
 
-Of that list, the broken worktree has since been pruned; the rest still stands.
+As of 2026-12-01 only three entries remain, all deliberate or pending a decision:
+`v0.8.x` in openalexPro (kept on purpose), `openalexProLegacy` in openalexSnowball
+(points at v0.6.2, which has no tag) and the stash in openalexVectorComp. Merged
+`claude/*` branches are deleted locally and on GitHub once their PR is merged.
 
 **`make pull` is `--ff-only` and skips dirty repositories.** With unpushed commits and
 `claude/*` branches in play, a blanket `git pull` would create merge commits or stop
 half-way in a confusing state. Fast-forward-or-report is the only safe default.
 
-**There is no `push` target, by design.** Pushing seven repositories from one command
+**There is no `push` target, by design.** Pushing every repository from one command
 is how something gets pushed that was not meant to be. Keep pushes manual and
 per-repository.
 
 **`make versions` makes the versioning discipline visible.** Part 5 of
 `compatibility_report.md` argues for independent semver plus actively maintained
 `Imports:` floors. This target is how you check the floors are actually maintained —
-it currently reports openalexConvert as `!! declared, NO FLOOR`.
+it currently (2026-12-01) reports openalexAPI as `!! declared, NO FLOOR`.
 
 ---
 
@@ -267,15 +275,8 @@ workspace, repoint it at `openalexPro_Ecosystem/openalexPro`.
 Nothing. The root repository was initialised, committed and published, and
 openalexSnowball's dead pre-move worktree was pruned, all on 2026-08-17.
 
-What remains is per-package work, which `make audit` reports: unpushed commits on
-`openalexPro` and `openalexSnowball`, local-only branches on both plus
-`openalexConvert`, one uncommitted file in `openalexConvert`, and a stash in
-`openalexVectorComp`. The 18 GB `openalexSnapshot/src/rust/target` is still there too.
-
-`openalexSnapshot/src/rust/target` is also still present at **18 GB**. It is
-regenerable Rust build output, is **not** covered by that package's `.gitignore` (see
-defect D2 in `compatibility_report.md`), and the Part 4 migration removes the Rust
-backend entirely — so it can be deleted whenever convenient.
+What remains per package is what `make audit` reports (see "The Makefile" above). The
+18 GB `openalexSnapshot/src/rust/target` is gone.
 
 ### What broke on the rename, regardless of tooling
 
