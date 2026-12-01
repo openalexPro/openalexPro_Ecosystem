@@ -204,9 +204,9 @@ unpushed commits, never-pushed branches, stashes and broken worktrees. Running i
 
 Run it before any restructuring, and periodically otherwise.
 
-As of 2026-12-01 only three entries remain, all deliberate or pending a decision:
-`v0.8.x` in openalexPro (kept on purpose), `openalexProLegacy` in openalexSnowball
-(points at v0.6.2, which has no tag) and the stash in openalexVectorComp. Merged
+As of 2026-12-01 only two entries remain: `v0.8.x` in openalexPro (kept on purpose)
+and the stash in openalexVectorComp. openalexSnowball's `openalexProLegacy` branch was
+replaced by the tag `v0.6.2` (a legacy snapshot with only `R/` and `man/`). Merged
 `claude/*` branches are deleted locally and on GitHub once their PR is merged.
 
 **`make pull` is `--ff-only` and skips dirty repositories.** With unpushed commits and
