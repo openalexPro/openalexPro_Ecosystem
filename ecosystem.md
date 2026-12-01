@@ -50,7 +50,7 @@ package whose `Imports:` pins tested minimums — not a git superproject.
 ├── openalexConvert/            ├─ R packages: independent clones, ignored here
 ├── openalexSnowball/           │
 ├── openalexVectorComp/         │
-├── openalexAPI/                │  (alpha; public, not on r-universe)
+├── openalexAPI/                │  (beta; on r-universe since 0.1.6)
 ├── openalexImportPolicy/       │  (private; formerly cnp)
 ├── openalexImportZenodo/       ┘  (alpha at most; public, not on r-universe)
 ├── openalexStemCheck/          not a git repository (see below)
@@ -124,10 +124,9 @@ on GitHub, `openalexpro.github.io` is the public landing page off it.
 | `openalex-snapshot` | In the org, but a **Rust CLI**, not part of the R build chain. Lives at `~/GitHub/openalex-snapshot`. | Clone here and add a `support` row, if it is wanted in `make status`. |
 | `openalexpro.r-universe.dev` | In the org; r-universe build configuration, rarely edited. | Same. |
 
-**openalexAPI is deliberately not on r-universe.** It is public and in the manifest, but in
-alpha (since 0.1.0, 2026-11-24): not in the r-universe registry, installed from GitHub
-(`pak::pak("openalexPro/openalexAPI")`), and marked Alpha on the landing page and the org
-profile. Add it to `openalexpro.r-universe.dev` when it leaves alpha.
+**openalexAPI** is in beta since 0.1.6 (2026-12-01) and on the r-universe from then on,
+built from `main` like the others (alpha from 0.1.0, 2026-11-24, to 0.1.5: GitHub only).
+Marked Beta on the landing page and the org profile.
 
 **openalexImportPolicy is private.** Formerly `cnp` (`rkrug/cnp`, `~/GitHub/Climate_Nature_Policy`),
 moved into the org and renamed on 2026-11-25. It downloads climate and nature policy documents (CPR,
