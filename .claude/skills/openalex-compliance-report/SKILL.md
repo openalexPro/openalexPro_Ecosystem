@@ -21,7 +21,7 @@ when the branch, `STANDARD.md` or the checker changed. Watched = the r-package r
 - **Locally, e.g. for a package not yet public or a work-in-progress branch:**
   ```r
   pkgload::load_all("~/GitHub/openalexPro_Ecosystem/pkg/openalexEcosystemCore")
-  compliance_report("<package source>", out_dir = "<scratchpad>/report",
+  compliance_report("<package source>", output = "<scratchpad>/report",
                     repo = "<owner/name>", ref = "<branch>", commit = "<sha>",
                     manifest = "~/GitHub/openalexPro_Ecosystem/repos.tsv")
   ```
@@ -44,9 +44,9 @@ to fix, and — for a package that wants to join — the onboarding steps still 
 - prefix registered in STANDARD.md I5 and openalexEcosystemCore's `prefixes.csv`
   (writers, transformers, annotators);
 - `Config/openalexPro/standard: <version>` in DESCRIPTION;
-- `<prefix>_example_corpus(out)`, offline (P7) and a test running
+- `<prefix>_example_corpus(output)`, offline (P7) and a test running
   `openalexAPI::prepare_corpus()` on it (P4) — writers, transformers;
-- `<prefix>_example_annotation(out, corpus)` (P7a) — annotators;
+- `<prefix>_example_annotation(output, corpus)` (P7a) — annotators;
 - settings and API keys via openalexEcosystemCore `eco_*` (P8), `R (>= 4.5)` (P9);
 - a row in `repos.tsv` (ecosystem) or `compliance/external.tsv` (third party);
 - landing page / org profile / r-universe only once out of alpha.

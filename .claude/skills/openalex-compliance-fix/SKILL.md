@@ -57,7 +57,7 @@ MUST before SHOULD; within that, the order below — each step unblocks the next
    - layout, columns, ids (L*, S*, I*): rename/prefix in the writer's SQL or code.
    If a writer uses the helpers at run time, openalexEcosystemCore moves from Suggests to
    Imports (`usethis::use_package("openalexEcosystemCore")`); say so in the PR.
-   **Annotators** instead: implement `<prefix>_example_annotation(out, corpus)` (P7a;
+   **Annotators** instead: implement `<prefix>_example_annotation(output, corpus)` (P7a;
    `openalexEcosystemCore::standard_example_corpus()` gives a corpus to try it on), write
    `<project>/<prefix>_<annotation>/query=<name>/` keyed by `id`, prefixed columns, and
    `write_dataset_json(type = "annotation", derived_from = corpus, method = list(...))`.

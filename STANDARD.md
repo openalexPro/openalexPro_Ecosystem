@@ -211,24 +211,24 @@ track a corpus for changes (e.g. `targets`) should track `_dataset.json` (its
   `DESCRIPTION`, with the oldest version it works with.
 - **P2a** `DESCRIPTION` SHOULD declare the standard version the package follows
   (`Config/openalexPro/standard: 0.1`).
-- **P3** Import packages MUST export `<source>_as_corpus(…, out)`, which writes a
-  corpus following §1–§5 below the project folder `out` (as P7).
+- **P3** Import packages MUST export `<source>_as_corpus(…, output)`, which writes a
+  corpus following §1–§5 below the project folder `output` (as P7).
 - **P4** Import packages MUST have a test that writes a small corpus and runs
   `openalexAPI::prepare_corpus()` on it (skipped when openalexAPI is not installed).
 - **P6** A package MUST use the MIT licence and be listed by package name in
   `repos.tsv` (ecosystem packages) or `compliance/external.tsv` (third-party packages).
 - **P6a** A package SHOULD have a `dev` default branch with `main` for releases, a
   `CITATION.cff` and a pkgdown site.
-- **P7** Writer and transformer packages MUST export `<prefix>_example_corpus(out)`:
-  it writes a small corpus following §1–§7 below the project folder `out` (the corpus
+- **P7** Writer and transformer packages MUST export `<prefix>_example_corpus(output)`:
+  it writes a small corpus following §1–§7 below the project folder `output` (the corpus
   folder and its sibling `links/`) and returns the path of the corpus folder, offline —
   from data shipped in the package, no network, no API key. Tests (P4) and the
   compliance workflow ([#4](https://github.com/openalexPro/openalexPro_Ecosystem/issues/4))
   check this corpus. Shipped data must allow redistribution (e.g. CC0 metadata); say
   where it comes from in `data-raw/`.
-- **P7a** Annotator packages MUST export `<prefix>_example_annotation(out, corpus)`:
+- **P7a** Annotator packages MUST export `<prefix>_example_annotation(output, corpus)`:
   it annotates the corpus `corpus` (any compliant corpus) offline and writes the
-  annotation below the project folder `out`, returning its folder.
+  annotation below the project folder `output`, returning its folder.
 - **P8** A package MUST keep its user settings in openalexEcosystemCore: register them
   in `.onLoad()` with `eco_register()`, read them with `eco_get()`; users change them
   with `eco_set()` (saved across sessions). Not in `options()`, own config files or own
@@ -237,6 +237,13 @@ track a corpus for changes (e.g. `targets`) should track `_dataset.json` (its
   read with `eco_key()` and checked with `eco_check_key()`; a package never stores keys.
 - **P9** `DESCRIPTION` MUST declare `R (>= 4.5)` (the ecosystem minimum; needed by
   openalexEcosystemCore).
+- **P10** Exported functions MUST use these argument names for these meanings:
+  `project_folder` (the folder a package downloads into and builds from), `output`
+  (the folder or file a function writes), `corpus` (an input corpus folder),
+  `verbose` (messages, `TRUE`/`FALSE`), `progress` (progress bars), `overwrite`
+  (replace existing output), `workers`, `memory_limit`, `temp_dir`, `api_key`. The old
+  names `project_dir`, `out`, `out_dir`, `output_dir`, `corpus_dir`, `quiet`,
+  `temp_directory` and `delete_existing` are not used.
 
 ## 7. Link table
 
@@ -338,6 +345,9 @@ See the published reports: <https://openalexpro.github.io/openalexPro_Ecosystem/
 
 ## Changes
 
+- **0.2** (2026-12-02) P10: common argument names (`project_folder`, `output`,
+  `corpus`, `verbose`, …); P3/P7/P7a take `output`
+  ([#8](https://github.com/openalexPro/openalexPro_Ecosystem/issues/8)).
 - **0.2** (2026-12-02) I1: OpenAlex IDs are bare (`W…`), not URLs, in line with the
   other writers' ids; K4 and I7 follow. Readers match ids on `eco_id_key()` (A2), so
   0.1 corpora with URLs still link
