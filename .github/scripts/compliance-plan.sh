@@ -13,7 +13,7 @@ FORCE=${FORCE:-false}
 STATE=compliance/state.json
 
 STANDARD=$(git hash-object STANDARD.md)
-CHECKER=$(git rev-parse -q --verify HEAD:pkg/openalexStandard || echo uncommitted)
+CHECKER=$(git rev-parse -q --verify HEAD:pkg/openalexEcosystemCore || echo uncommitted)
 
 # Heads of the ecosystem dependencies the check installs (compliance.yml): a change in
 # them re-checks the packages too. dev checks use the dev branches, everything else main.

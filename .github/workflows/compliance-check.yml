@@ -9,7 +9,7 @@
 #       with:
 #         fail-on: must   # must | none
 #
-# Checks the caller's package with openalexStandard::compliance_report() (it builds
+# Checks the caller's package with openalexEcosystemCore::compliance_report() (it builds
 # the package's <prefix>_example_corpus(), STANDARD.md P7), shows the report in the
 # job summary, uploads it, and fails when MUST rules fail (fail-on: must). Writes
 # nothing into the repository.
@@ -42,7 +42,7 @@ jobs:
           dependencies: '"hard"'
           # PRs into dev / pushes to dev: openalexPro and openalexAPI from dev; else r-universe and openalexAPI@main
           extra-packages: |
-            github::openalexPro/openalexPro_Ecosystem/pkg/openalexStandard
+            github::openalexPro/openalexPro_Ecosystem/pkg/openalexEcosystemCore
             any::pkgload
             github::openalexPro/openalexAPI@${{ (github.base_ref || github.ref_name) == 'dev' && 'dev' || 'main' }}
             ${{ (github.base_ref || github.ref_name) == 'dev' && 'github::openalexPro/openalexPro@dev' || '' }}
@@ -54,7 +54,7 @@ jobs:
         run: |
           ref <- Sys.getenv("GITHUB_HEAD_REF")
           if (!nzchar(ref)) ref <- Sys.getenv("GITHUB_REF_NAME")
-          r <- openalexStandard::compliance_report(
+          r <- openalexEcosystemCore::compliance_report(
             ".", "compliance-report", repo = Sys.getenv("GITHUB_REPOSITORY"),
             ref = ref, commit = Sys.getenv("GITHUB_SHA"))
           cat(readLines("compliance-report/report.md"), sep = "\n",

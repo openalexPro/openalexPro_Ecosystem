@@ -1,12 +1,12 @@
 ---
 name: openalex-compliance-fix
-description: Fix an openalexPro ecosystem package so it complies with STANDARD.md — work through the failing rules of its compliance report (MUST first), using openalexStandard's helpers (use_compliance, write_dataset_json, write_links) and re-running compliance_report() until the MUST rules pass, on a claude/ branch (push and PR only when the user asks). Use when the user asks to fix, make compliant, or address the compliance report / issues of a package (e.g. "fix the Zenodo compliance issues", "make openalexImportPolicy compliant").
+description: Fix an openalexPro ecosystem package so it complies with STANDARD.md — work through the failing rules of its compliance report (MUST first), using openalexEcosystemCore's helpers (use_compliance, write_dataset_json, write_links) and re-running compliance_report() until the MUST rules pass, on a claude/ branch (push and PR only when the user asks). Use when the user asks to fix, make compliant, or address the compliance report / issues of a package (e.g. "fix the Zenodo compliance issues", "make openalexImportPolicy compliant").
 ---
 
 # Fix a package's compliance with STANDARD.md
 
 `STANDARD.md` (root of `~/GitHub/openalexPro_Ecosystem`) is the contract; the checker
-and helpers are the R package **openalexStandard** in `pkg/openalexStandard/` of that
+and helpers are the R package **openalexEcosystemCore** in `pkg/openalexEcosystemCore/` of that
 repo. Read STANDARD.md and the package's current report first. Published reports:
 <https://openalexpro.github.io/openalexPro_Ecosystem/>; open `compliance` issues in the
 package repository may cover the same fixes — link them in the PR.
@@ -18,7 +18,7 @@ package repository may cover the same fixes — link them in the PR.
    or `dev` directly. Leave unrelated local changes alone.
 2. Fresh baseline, so you fix what the code actually does today:
    ```r
-   pkgload::load_all("~/GitHub/openalexPro_Ecosystem/pkg/openalexStandard")
+   pkgload::load_all("~/GitHub/openalexPro_Ecosystem/pkg/openalexEcosystemCore")
    # inside the package clone, so the package is "."
    r <- compliance_report(".", repo = "openalexPro/<package>", ref = "<branch>",
                           manifest = c("~/GitHub/openalexPro_Ecosystem/repos.tsv",
@@ -35,8 +35,8 @@ MUST before SHOULD; within that, the order below — each step unblocks the next
    STANDARD.md I5). It adds `Config/openalexPro/standard` (P2), Suggests, a stub of
    `<prefix>_example_corpus()` (P7), `tests/testthat/test-compliance.R` (P4) and the
    PR-check workflow (`fail-on: none`). It never overwrites; read its messages.
-   openalexAPI is on GitHub only, openalexStandard also on the openalexpro r-universe: add both to `Remotes:`
-   (`openalexPro/openalexPro_Ecosystem/pkg/openalexStandard`, `openalexPro/openalexAPI`),
+   openalexAPI is on GitHub only, openalexEcosystemCore also on the openalexpro r-universe: add both to `Remotes:`
+   (`openalexPro/openalexPro_Ecosystem/pkg/openalexEcosystemCore`, `openalexPro/openalexAPI`),
    or CI cannot install them and the compliance tests are silently skipped.
 2. **Example corpus (P7)** — implement the stub: a few records from data shipped in
    `inst/extdata` (no network, no API key), written with the package's own corpus
@@ -45,20 +45,20 @@ MUST before SHOULD; within that, the order below — each step unblocks the next
    useful if it goes through the same path as real corpora.
 3. **Corpus rules** — now `compliance_report()` checks the corpus. Fix in the package's
    writer, not in the example:
-   - `_dataset.json` (D1–D3, I3): call `openalexStandard::write_dataset_json()` where
+   - `_dataset.json` (D1–D3, I3): call `openalexEcosystemCore::write_dataset_json()` where
      the corpus is written, after the data (it fingerprints them, D5);
      transformers/annotators pass `derived_from` (input folders, or
      `list(source = "openalex-snapshot", release = ...)`).
    - link table (K1–K4): build it as a data frame — `origin`, `target`, `link_type`
      (an OpenAlex link type from `/links`, or NA), `relation` (the DataCite relation, or
      NA), prefixed extras — and write it with
-     `openalexStandard::write_links()`; it rejects bad link ends (e.g. a bare ISBN →
+     `openalexEcosystemCore::write_links()`; it rejects bad link ends (e.g. a bare ISBN →
      `isbn:<id>`) and unprefixed columns, so fix the mapping until it accepts.
    - layout, columns, ids (L*, S*, I*): rename/prefix in the writer's SQL or code.
-   If a writer uses the helpers at run time, openalexStandard moves from Suggests to
-   Imports (`usethis::use_package("openalexStandard")`); say so in the PR.
+   If a writer uses the helpers at run time, openalexEcosystemCore moves from Suggests to
+   Imports (`usethis::use_package("openalexEcosystemCore")`); say so in the PR.
    **Annotators** instead: implement `<prefix>_example_annotation(out, corpus)` (P7a;
-   `openalexStandard::standard_example_corpus()` gives a corpus to try it on), write
+   `openalexEcosystemCore::standard_example_corpus()` gives a corpus to try it on), write
    `<project>/<prefix>_<annotation>/query=<name>/` keyed by `id`, prefixed columns, and
    `write_dataset_json(type = "annotation", derived_from = corpus, method = list(...))`.
 4. **Package rules** — P2 floor, P6 `CITATION.cff` / pkgdown (SHOULD) etc., as the

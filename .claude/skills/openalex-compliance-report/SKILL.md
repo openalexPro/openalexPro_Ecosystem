@@ -5,7 +5,7 @@ description: Write a compliance report for a package that wants to join (or is i
 
 # Ecosystem compliance report
 
-Reports are produced by **openalexStandard** (`pkg/openalexStandard/` in the
+Reports are produced by **openalexEcosystemCore** (`pkg/openalexEcosystemCore/` in the
 openalexPro_Ecosystem repo, `~/GitHub/openalexPro_Ecosystem`) and published at
 <https://openalexpro.github.io/openalexPro_Ecosystem/>. The `compliance` workflow
 re-checks the `main` and `dev` branches of every watched package daily at 00:00 UTC
@@ -20,7 +20,7 @@ when the branch, `STANDARD.md` or the checker changed. Watched = the r-package r
   The report lands in `compliance/<owner>/<repo>/<branch>.md` and on the page.
 - **Locally, e.g. for a package not yet public or a work-in-progress branch:**
   ```r
-  pkgload::load_all("~/GitHub/openalexPro_Ecosystem/pkg/openalexStandard")
+  pkgload::load_all("~/GitHub/openalexPro_Ecosystem/pkg/openalexEcosystemCore")
   compliance_report("<package source>", out_dir = "<scratchpad>/report",
                     repo = "<owner/name>", ref = "<branch>", commit = "<sha>",
                     manifest = "~/GitHub/openalexPro_Ecosystem/repos.tsv")
@@ -41,7 +41,7 @@ overwrites them).
 Summarise to the user in a few lines: verdict, number of MUST failures, the first thing
 to fix, and — for a package that wants to join — the onboarding steps still open:
 
-- prefix registered in STANDARD.md I5 and openalexStandard's `prefixes.csv`
+- prefix registered in STANDARD.md I5 and openalexEcosystemCore's `prefixes.csv`
   (writers, transformers, annotators);
 - `Config/openalexPro/standard: <version>` in DESCRIPTION;
 - `<prefix>_example_corpus(out)`, offline (P7) and a test running

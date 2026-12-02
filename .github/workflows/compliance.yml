@@ -4,7 +4,7 @@
 # openalexAPI@main; `dev` uses openalexPro@dev and openalexAPI@dev from GitHub.
 #
 # Daily at 00:00 UTC, and on demand. A repository/branch is checked only when its
-# head commit, STANDARD.md or pkg/openalexStandard changed since its last check
+# head commit, STANDARD.md or pkg/openalexEcosystemCore changed since its last check
 # (compliance/state.json), unless `force` is set. Watched: the r-package rows of
 # repos.tsv plus compliance/external.tsv. On demand, any `owner/name` can be
 # checked, also one that is not watched.
@@ -109,7 +109,7 @@ jobs:
           # main (and one-off refs): ecosystem dependencies from r-universe, openalexAPI@main;
           # dev: openalexPro and openalexAPI from their dev branches
           extra-packages: |
-            local::../eco/pkg/openalexStandard
+            local::../eco/pkg/openalexEcosystemCore
             any::pkgload
             github::openalexPro/openalexAPI@${{ matrix.branch == 'dev' && 'dev' || 'main' }}
             ${{ matrix.branch == 'dev' && 'github::openalexPro/openalexPro@dev' || '' }}
@@ -125,7 +125,7 @@ jobs:
           PRIVATE: ${{ matrix.private }}
         shell: Rscript {0}
         run: |
-          openalexStandard::compliance_report(
+          openalexEcosystemCore::compliance_report(
             "target", "out", redact = Sys.getenv("PRIVATE") == "true",
             repo = Sys.getenv("REPO"), ref = Sys.getenv("BRANCH"), commit = Sys.getenv("COMMIT"),
             manifest = c("eco/repos.tsv", "eco/compliance/external.tsv"))
@@ -179,13 +179,13 @@ jobs:
       - uses: r-lib/actions/setup-r@v2
         with:
           use-public-rspm: true
-      - name: Install openalexStandard
+      - name: Install openalexEcosystemCore
         run: |
           Rscript -e 'install.packages(c("DBI", "duckdb", "jsonlite"))'
-          R CMD INSTALL pkg/openalexStandard
+          R CMD INSTALL pkg/openalexEcosystemCore
       - name: Publish the reports
         shell: Rscript {0}
-        run: openalexStandard::compliance_publish("artifacts", "compliance")
+        run: openalexEcosystemCore::compliance_publish("artifacts", "compliance")
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"

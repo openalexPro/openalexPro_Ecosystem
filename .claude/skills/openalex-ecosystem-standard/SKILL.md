@@ -9,11 +9,11 @@ The rules live in `STANDARD.md` at the root of the openalexPro_Ecosystem repo
 (`~/GitHub/openalexPro_Ecosystem/STANDARD.md`). **Read it first, every time.** Rule
 ids (L1, S1, D3, …) come from it, so cite them.
 
-The automatable checks are code: the R package **openalexStandard** in
-`pkg/openalexStandard/` of that repo. Use it; do not re-implement its queries.
+The automatable checks are code: the R package **openalexEcosystemCore** in
+`pkg/openalexEcosystemCore/` of that repo. Use it; do not re-implement its queries.
 
 ```r
-pkgload::load_all("~/GitHub/openalexPro_Ecosystem/pkg/openalexStandard")  # or library(openalexStandard)
+pkgload::load_all("~/GitHub/openalexPro_Ecosystem/pkg/openalexEcosystemCore")  # or library(openalexEcosystemCore)
 check_corpus("<project>/<corpus>")          # §1–§5, §7, API; kind = "transformer" adds T1/T2
 check_annotation("<project>/<prefix>_<name>", corpus = "<project>/<corpus>")  # N1–N3, T2
 check_package("<package source>")           # P1–P7a, I5/I7, kind detection, A1/A2 hints
@@ -52,6 +52,6 @@ For a full report file use the `openalex-compliance-report` skill; to fix a pack
 the `openalex-compliance-fix` skill. Report only; change
 code only if the user asks.
 
-If the standard and openalexPro, openalexAPI or openalexStandard disagree, say so: the
+If the standard and openalexPro, openalexAPI or openalexEcosystemCore disagree, say so: the
 standard is what gets fixed (and then the checker), through an issue in
 openalexPro_Ecosystem, not silently worked around.

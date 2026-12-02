@@ -10,13 +10,13 @@ then their reports show where they differ.)
 
 MUST / SHOULD / MAY as in RFC 2119; each rule has one level, the first of these words
 in it ("MUST NOT" counts as MUST). Text without a rule id is explanation, not a rule.
-The rules are checked by the R package **openalexStandard** (`pkg/openalexStandard/`,
+The rules are checked by the R package **openalexEcosystemCore** (`pkg/openalexEcosystemCore/`,
 usable in package tests), and the reports are published at
 <https://openalexpro.github.io/openalexPro_Ecosystem/> (daily, for every watched
 package's `main` and `dev`). Three Claude skills in `.claude/skills/` add what code
 cannot do: `openalex-ecosystem-standard` (review), `openalex-compliance-report`
 (reports) and `openalex-compliance-fix` (fixing a package). A change to this document
-needs the same change in openalexStandard's rule data (`inst/extdata/`); its tests
+needs the same change in openalexEcosystemCore's rule data (`inst/extdata/`); its tests
 compare rule ids, levels, prefixes and schemes.
 
 "Partition" means a top-level `query=<name>/` folder throughout.
@@ -134,7 +134,7 @@ wrote it, and fingerprints its data.
   `<relative path>\t<size in bytes>\t<SHA-256 of the file's last 65536 bytes>` (the
   Parquet footer: row counts, schema and column statistics). It changes whenever the
   data change, and not when the corpus is only copied (dates are not part of it).
-  `openalexStandard::write_dataset_json()` computes it.
+  `openalexEcosystemCore::write_dataset_json()` computes it.
 
 A reader that finds another `standard` version than its own reads the corpus anyway
 and warns.
@@ -169,7 +169,7 @@ track a corpus for changes (e.g. `targets`) should track `_dataset.json` (its
   (`openalex`, `doi`, `mag`, `pmid`, `pmcid`), the schemes of I7, and the writer's
   prefix. `ids.openalex` is set only once the record has been matched to OpenAlex.
 - **I5** A package that writes into the ecosystem (writers, transformers T1,
-  annotators N3) MUST use a prefix registered here (and in openalexStandard's
+  annotators N3) MUST use a prefix registered here (and in openalexEcosystemCore's
   `prefixes.csv`): lowercase `[a-z0-9]+`, not a scheme name (I7). The same prefix
   names its extra columns (S5).
 
