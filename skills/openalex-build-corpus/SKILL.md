@@ -41,5 +41,5 @@ its download.
 
 ## Next
 
-Snowball (`openalex-snowball`), add other sources (`openalex-add-other-sources`),
+Snowball (`openalex-snowball-search`), add other sources (`openalex-add-other-sources`),
 screen (`openalex-screen-relevance`) or export (`openalex-export-references`).

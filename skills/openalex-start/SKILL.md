@@ -15,7 +15,7 @@ whom) and, for searches, `_query.json`. A corpus from one package is input to th
 |---|---|---|
 | Search OpenAlex and download a corpus | openalexPro | `openalex-build-corpus` |
 | Work offline on the full OpenAlex snapshot | openalexSnapshot | `openalex-build-corpus` |
-| Follow citations from key papers | openalexSnowball | `openalex-snowball` |
+| Follow citations from key papers | openalexSnowball | `openalex-snowball-search` |
 | Add Zenodo, policy or Overton documents | openalexImportZenodo, openalexImportPolicy, openalexImportOverton | `openalex-add-other-sources` |
 | Rank or screen works for relevance | openalexVectorComp | `openalex-screen-relevance` |
 | Export to Zotero, CSL-JSON, BibTeX | openalexConvert | `openalex-export-references` |
@@ -36,7 +36,7 @@ Install other packages the same way. Each package has its own skill
 ## A typical review
 
 1. Build the search corpus (`openalex-build-corpus`).
-2. Optionally widen it by snowballing (`openalex-snowball`) and add grey literature
+2. Optionally widen it by snowballing (`openalex-snowball-search`) and add grey literature
    (`openalex-add-other-sources`).
 3. Screen or rank it (`openalex-screen-relevance`).
 4. Export the result to a reference manager (`openalex-export-references`).

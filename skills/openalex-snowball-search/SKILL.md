@@ -1,5 +1,5 @@
 ---
-name: openalex-snowball
+name: openalex-snowball-search
 description: Snowball search (citation chasing) from key papers with openalexSnowball — find the works that cite the key papers (forward) and that they cite (backward), as a corpus of nodes and edges, through the OpenAlex API or a local snapshot. Use when the user wants backward or forward citation searching, citation chasing, a citation network, or to widen a review from seed papers.
 metadata:
   type: problem
@@ -7,7 +7,7 @@ metadata:
 
 # Snowball search from key papers
 
-Details: package skill `openalex-snowball` (the package of the same name).
+Details: package skill `openalex-snowball`.
 
 ```r
 library(openalexSnowball)
