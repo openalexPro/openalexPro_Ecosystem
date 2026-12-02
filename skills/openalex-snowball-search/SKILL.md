@@ -18,11 +18,12 @@ sb$nodes   # the works; flags is_keypaper, is_citing, is_cited
 sb$edges   # citations; edge_type = "core" (default: all three), "extended", "outside"
 ```
 
-- Seeds are given as OpenAlex IDs (`identifier =`) or DOIs (`doi =`).
+- Seeds are given as OpenAlex IDs (`identifier =`) or DOIs (`doi =`), not both.
 - With a local OpenAlex snapshot, `snapshot =` uses it instead of the API; it needs the
-  indexes from `openalexSnapshot::build_corpus_index()` and `build_citation_index()`
-  (see `openalex-snapshot`).
-- The output is a corpus like any other: screen it (`openalex-screen-relevance`),
+  indexes from `openalexSnapshot::build_corpus_index()` and `build_citation_index()`,
+  plus `build_doi_index()` for DOI seeds (see `openalex-snapshot`).
+- The output holds `nodes/` (the works, partitioned by `relation=`), `edges/` and run
+  metadata; it has no `_dataset.json` yet. Read it with `read_snowball()`, then screen it (`openalex-screen-relevance`),
   merge it with the search corpus, or export it (`openalex-export-references`).
 - One round of snowballing is the usual method; for more rounds use the new works as
   seeds and record each round's folder.

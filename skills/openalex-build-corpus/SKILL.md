@@ -37,7 +37,7 @@ works <- read_corpus("review_search/parquet", return_data = TRUE)
 When the user has the OpenAlex snapshot on disk (hundreds of GB), build the indexes
 once with `build_corpus_index()` and extract works with `lookup_by_id()` (IDs) or
 `lookup_by_doi()`. No API key or rate limit, but the snapshot is only as current as
-its download.
+its download. The extract is plain Parquet (no `_dataset.json` or link table yet).
 
 ## Next
 

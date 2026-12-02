@@ -37,7 +37,7 @@ MUST before SHOULD; within that, the order below — each step unblocks the next
    STANDARD.md I5). It adds `Config/openalexPro/standard` (P2), Suggests, a stub of
    `<prefix>_example_corpus()` (P7), `tests/testthat/test-compliance.R` (P4) and the
    PR-check workflow (`fail-on: none`). It never overwrites; read its messages.
-   openalexAPI is on GitHub only, openalexEcosystemCore also on the openalexpro r-universe: add both to `Remotes:`
+   openalexAPI and openalexEcosystemCore are on the openalexpro r-universe; add both to `Remotes:` as well
    (`openalexPro/openalexPro_Ecosystem/pkg/openalexEcosystemCore`, `openalexPro/openalexAPI`),
    or CI cannot install them and the compliance tests are silently skipped.
 2. **Example corpus (P7)** — implement the stub: a few records from data shipped in
