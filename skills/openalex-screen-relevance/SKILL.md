@@ -11,16 +11,18 @@ Details: package skill `openalex-vectorcomp`.
 
 The workflow:
 
-1. **Embed** the corpus: `embed_corpus(project_folder, backend = backend_config(...))`;
-   the corpus is the folder `project_folder/<corpus_name>`.
-   Backends include OpenAI and local or hosted models; the key is kept in the keyring
-   (`API_embedding`, see `openalex-ecosystemcore`).
-2. **Distance** to reference works (known relevant papers):
-   `distance_reference_cosine()`, or fit a model on labels with `fit_ridge()` and
-   `distance_ridge()`.
+1. **Embed** the corpus and the reference works (known relevant papers), each with
+   `embed_corpus(project_folder, backend = backend_config(...), corpus_name = , label = )`:
+   the corpus with `label = "corpus"`, the reference works with `label = "reference"`.
+   Each is a folder `project_folder/<corpus_name>`. Backends include OpenAI and local or
+   hosted models; the key is kept in the keyring (see `openalex-ecosystemcore`).
+2. **Distance** to the reference works: `distance_reference_cosine()`, or
+   `distance_ridge()`, which fits a ridge model on the reference embeddings itself
+   (`fit_ridge()` is only needed to fit separately).
 3. **Score**: `score_reference_cosine(distance_parquet, output = )` or
    `score_ridge(…, output = )`.
-4. **Threshold**: `calibrate_threshold()` with labelled works and a minimum recall.
+4. **Threshold**: `calibrate_threshold()` with labelled works; the default metric is
+   F1, `metric = "precision_at_recall"` with `recall_min =` sets a minimum recall.
 
 `run_demo_openalex()` shows the whole pipeline on a small example.
 
