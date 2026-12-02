@@ -244,6 +244,15 @@ track a corpus for changes (e.g. `targets`) should track `_dataset.json` (its
   (replace existing output), `workers`, `memory_limit`, `temp_dir`, `api_key`. The old
   names `project_dir`, `out`, `out_dir`, `output_dir`, `corpus_dir`, `quiet`,
   `temp_directory` and `delete_existing` are not used.
+- **P11** A package SHOULD ship agent skills (`SKILL.md`, the Agent Skills format) in
+  `inst/skills/<name>/`: usage scenarios of the package, alone and with other ecosystem
+  packages, naming the ecosystem's skills (root repository, `skills/`) in backticks
+  instead of repeating them. `<name>` is `openalex-<package name without openalex, in
+  lowercase>`, optionally followed by `-<topic>` (e.g. `openalex-pro`,
+  `openalex-importzenodo-update`). A test runs
+  `openalexEcosystemCore::expect_valid_skills()`. Users install skills with
+  `openalexEcosystemCore::skill_install()`
+  ([#7](https://github.com/openalexPro/openalexPro_Ecosystem/issues/7)).
 
 ## 7. Link table
 
@@ -345,6 +354,8 @@ See the published reports: <https://openalexpro.github.io/openalexPro_Ecosystem/
 
 ## Changes
 
+- **0.2** (2026-12-02) P11: package skills in `inst/skills/`
+  ([#7](https://github.com/openalexPro/openalexPro_Ecosystem/issues/7)).
 - **0.2** (2026-12-02) P10: common argument names (`project_folder`, `output`,
   `corpus`, `verbose`, …); P3/P7/P7a take `output`
   ([#8](https://github.com/openalexPro/openalexPro_Ecosystem/issues/8)).

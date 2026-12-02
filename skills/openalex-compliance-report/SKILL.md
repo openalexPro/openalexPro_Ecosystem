@@ -1,6 +1,8 @@
 ---
 name: openalex-compliance-report
 description: Write a compliance report for a package that wants to join (or is in) the openalexPro ecosystem — every rule of STANDARD.md with its status, evidence and fix, plus the onboarding steps still to do (prefix registration, repos.tsv row, docs). Use when the user asks for a "compliance report", wants to add a new package to the ecosystem, or asks what a package still needs to be ecosystem compatible. For a quick check without a report file, use openalex-ecosystem-standard instead.
+metadata:
+  type: development
 ---
 
 # Ecosystem compliance report

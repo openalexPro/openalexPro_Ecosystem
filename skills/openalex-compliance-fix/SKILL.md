@@ -1,6 +1,8 @@
 ---
 name: openalex-compliance-fix
 description: Fix an openalexPro ecosystem package so it complies with STANDARD.md — work through the failing rules of its compliance report (MUST first), using openalexEcosystemCore's helpers (use_compliance, write_dataset_json, write_links) and re-running compliance_report() until the MUST rules pass, on a claude/ branch (push and PR only when the user asks). Use when the user asks to fix, make compliant, or address the compliance report / issues of a package (e.g. "fix the Zenodo compliance issues", "make openalexImportPolicy compliant").
+metadata:
+  type: development
 ---
 
 # Fix a package's compliance with STANDARD.md

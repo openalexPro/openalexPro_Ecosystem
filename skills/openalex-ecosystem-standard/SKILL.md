@@ -1,6 +1,8 @@
 ---
 name: openalex-ecosystem-standard
 description: Check an openalexPro ecosystem package (R package source) or a corpus folder (Parquet works + _dataset.json/_query.json) against STANDARD.md, the ecosystem's corpus and package standard, and report each rule it breaks. Also use when writing or changing a package that writes, reads, transforms or annotates corpora (openalexImport*/openalexExport*, openalexPro, openalexAPI, openalexSnowball, openalexVectorComp, openalexConvert, openalexSnapshot), or when the user asks whether something "follows the standard" or "is ecosystem compatible".
+metadata:
+  type: development
 ---
 
 # openalexPro ecosystem standard check
