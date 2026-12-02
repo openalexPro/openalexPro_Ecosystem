@@ -16,7 +16,7 @@ The automatable checks are code: the R package **openalexEcosystemCore** in
 pkgload::load_all("~/GitHub/openalexPro_Ecosystem/pkg/openalexEcosystemCore")  # or library(openalexEcosystemCore)
 check_corpus("<project>/<corpus>")          # §1–§5, §7, API; kind = "transformer" adds T1/T2
 check_annotation("<project>/<prefix>_<name>", corpus = "<project>/<corpus>")  # N1–N3, T2
-check_package("<package source>")           # P1–P7a, I5/I7, kind detection, A1/A2 hints
+check_package("<package source>")           # P1–P9, I5/I7, kind detection, A1/A2 hints
 provenance("<corpus or annotation>")        # derived_from chain, fingerprints checked (D5)
 content_fingerprint("<corpus>")             # the D5 fingerprint of the data
 ```

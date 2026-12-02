@@ -62,7 +62,10 @@ MUST before SHOULD; within that, the order below — each step unblocks the next
    `<project>/<prefix>_<annotation>/query=<name>/` keyed by `id`, prefixed columns, and
    `write_dataset_json(type = "annotation", derived_from = corpus, method = list(...))`.
 4. **Package rules** — P2 floor, P6 `CITATION.cff` / pkgdown (SHOULD) etc., as the
-   report's fixes say.
+   report's fixes say. P8: move settings from `options()` / own env vars / config files
+   to `openalexEcosystemCore::eco_register()` in `.onLoad()` and `eco_get()`; an API key
+   setting holds the keyring entry name (`API_<service>`), read with `eco_key()` and
+   checked with `eco_check_key()`; never store keys. P9: `R (>= 4.5)` in Depends.
 5. **SHOULD rules** — only after every MUST passes, and only those the user wants now.
 
 After each step: `devtools::document()`, `devtools::test()`, re-run

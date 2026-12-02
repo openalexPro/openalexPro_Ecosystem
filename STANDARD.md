@@ -223,6 +223,14 @@ track a corpus for changes (e.g. `targets`) should track `_dataset.json` (its
 - **P7a** Annotator packages MUST export `<prefix>_example_annotation(out, corpus)`:
   it annotates the corpus `corpus` (any compliant corpus) offline and writes the
   annotation below the project folder `out`, returning its folder.
+- **P8** A package MUST keep its user settings in openalexEcosystemCore: register them
+  in `.onLoad()` with `eco_register()`, read them with `eco_get()`; users change them
+  with `eco_set()` (saved across sessions). Not in `options()`, own config files or own
+  environment variables (`eco_get()` already reads `<PKG>_<NAME>`). An API key setting
+  holds the *name* of a keyring entry (default `API_<service>`, e.g. `API_openalex`),
+  read with `eco_key()` and checked with `eco_check_key()`; a package never stores keys.
+- **P9** `DESCRIPTION` MUST declare `R (>= 4.5)` (the ecosystem minimum; needed by
+  openalexEcosystemCore).
 
 ## 7. Link table
 
@@ -322,6 +330,8 @@ See the published reports: <https://openalexpro.github.io/openalexPro_Ecosystem/
 
 ## Changes
 
+- **0.1** (2026-12-02) P8: settings and API keys via openalexEcosystemCore; P9: R ≥ 4.5
+  ([#8](https://github.com/openalexPro/openalexPro_Ecosystem/issues/8)).
 - **0.1** (2026-11-27) First draft; §8 for analysis and processing packages
   ([#5](https://github.com/openalexPro/openalexPro_Ecosystem/issues/5)). Decisions recorded in
   [#3](https://github.com/openalexPro/openalexPro_Ecosystem/issues/3). Revised after the

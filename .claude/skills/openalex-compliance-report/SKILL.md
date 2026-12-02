@@ -47,6 +47,7 @@ to fix, and — for a package that wants to join — the onboarding steps still 
 - `<prefix>_example_corpus(out)`, offline (P7) and a test running
   `openalexAPI::prepare_corpus()` on it (P4) — writers, transformers;
 - `<prefix>_example_annotation(out, corpus)` (P7a) — annotators;
+- settings and API keys via openalexEcosystemCore `eco_*` (P8), `R (>= 4.5)` (P9);
 - a row in `repos.tsv` (ecosystem) or `compliance/external.tsv` (third party);
 - landing page / org profile / r-universe only once out of alpha.
 
