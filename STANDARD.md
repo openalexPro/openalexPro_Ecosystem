@@ -1,6 +1,6 @@
 # openalexPro Ecosystem Standard
 
-**Version:** 0.1 (draft) · **Issue:** [openalexPro_Ecosystem#3](https://github.com/openalexPro/openalexPro_Ecosystem/issues/3)
+**Version:** 0.2 (draft) · **Issue:** [openalexPro_Ecosystem#3](https://github.com/openalexPro/openalexPro_Ecosystem/issues/3)
 
 What a package must do to be part of the openalexPro ecosystem. The goal: **any corpus
 works with any consumer**. openalexPro is the reference **writer**, openalexAPI the
@@ -110,7 +110,7 @@ wrote it, and fingerprints its data.
 
   ```json
   {
-    "standard": "0.1",
+    "standard": "0.2",
     "type": "works",
     "writer": { "package": "openalexImportPolicy", "version": "0.2.0", "prefix": "policy" },
     "partition_keys": ["query"],
@@ -122,7 +122,7 @@ wrote it, and fingerprints its data.
   - `type` is `works` (a corpus) or `annotation` (N2).
   - `id_format` is the template of `id` (§5): literal text plus placeholders `<…>`;
     each placeholder stands for one part without `/` or `:`, the last one may contain
-    `:`. For OpenAlex records it is `"https://openalex.org/<id>"`.
+    `:`. For OpenAlex records it is `"<id>"`.
   - `content` is the fingerprint of the data (D5).
   - A corpus mixing writers has `"queries": {"<name>": {"writer": {…}, "id_format": "…"}}`
     **instead of** the top-level `writer` and `id_format`; whoever writes the last
@@ -156,7 +156,13 @@ track a corpus for changes (e.g. `targets`) should track `_dataset.json` (its
 
 ## 5. Identifiers
 
-- **I1** OpenAlex records MUST have the OpenAlex URL as `id` (`https://openalex.org/W…`).
+- **I1** OpenAlex records MUST have the bare OpenAlex ID as `id` (`W2741809807`, upper
+  case, without `https://openalex.org/`). The same holds for every OpenAlex entity ID
+  in the works columns (`referenced_works`, `related_works`, and the `id` of nested
+  authors, institutions, sources, topics, …): a letter followed by digits, bare.
+  Path-like OpenAlex IDs (`https://openalex.org/domains/2`, `…/keywords/…`,
+  `…/work-types/…`) stay as OpenAlex returns them. Corpora written under standard 0.1
+  (URL form) are still read: readers match with the ID key (A2).
 - **I2** Records from other sources MUST have `<prefix>:<part>[:<part>…]` as `id`. The
   first part is the writer's registered prefix (I5); the parts after it are the
   writer's choice (e.g. `policy:cbd:12345`, `zenodo:1234567`). No part contains `/`
@@ -175,7 +181,7 @@ track a corpus for changes (e.g. `targets`) should track `_dataset.json` (its
 
   | Prefix | Package | Kind |
   |---|---|---|
-  | `oapro` | openalexPro (future extra columns; its IDs stay OpenAlex URLs, I1) | writer |
+  | `oapro` | openalexPro (future extra columns; its IDs stay bare OpenAlex IDs, I1) | writer |
   | `policy` | openalexImportPolicy | writer |
   | `zenodo` | openalexImportZenodo | writer |
   | `iisd` | openalexImportIISD (planned) | writer |
@@ -193,8 +199,8 @@ track a corpus for changes (e.g. `targets`) should track `_dataset.json` (its
   lowercase names of DataCite's `relatedIdentifierType` (`ark`, `arxiv`, `bibcode`,
   `doi`, `ean13`, `eissn`, `handle`, `igsn`, `isbn`, `issn`, `istc`, `lissn`, `lsid`,
   `pmid`, `purl`, `upc`, `url`, `urn`, `w3id`) plus `openalex`, `orcid`, `ror`. They
-  name `ids` keys (I4) and link ends outside the corpus (K4); `doi`, `url` and
-  `openalex` are always written as URLs there, never as `<scheme>:…`.
+  name `ids` keys (I4) and link ends outside the corpus (K4); `doi` and `url` are
+  always written as URLs there, `openalex` as the bare ID (I1), never as `<scheme>:…`.
 
 ## 6. Package requirements
 
@@ -256,8 +262,8 @@ source are read the same way.
   readers never have to check whether there is one.
 - **K4** `origin` and `target` MUST use one identifier form:
   - a record **in the corpus**: its `id` (§5);
-  - **outside** the corpus: a DOI as `https://doi.org/<doi>` (I6), a URL as is
-    (OpenAlex works as `https://openalex.org/W…`), else `<scheme>:<identifier>` with a
+  - **outside** the corpus: a DOI as `https://doi.org/<doi>` (I6), a URL as is,
+    an OpenAlex work as its bare ID (`W…`, I1), else `<scheme>:<identifier>` with a
     scheme from I7 other than `doi`, `url` and `openalex` (e.g. `isbn:9780000000000`,
     `arxiv:2101.00001`, `handle:10419/12345`, `pmid:12345678`).
 
@@ -286,8 +292,10 @@ A package can be more than one kind.
 - **A1** Inputs are read-only: a package MUST NOT write into an input corpus. Caches
   and outputs go into sibling folders of `<corpus>/` (as openalexAPI's `API/`).
 - **A2** A package MUST accept any corpus following §1–§7, not only openalexPro
-  output: ids of other writers (`zenodo:…`, `policy:cbd:…`) matched as in I2 (part
-  after the last `/`, case-insensitively, never assuming `https://openalex.org/W…`),
+  output: ids of other writers (`zenodo:…`, `policy:cbd:…`) and OpenAlex IDs in either
+  form (`W…`, or `https://openalex.org/W…` from standard 0.1) matched on the ID key
+  `openalexEcosystemCore::eco_id_key()` (the part after the last `/` without
+  `openalex:`, upper case; I2), never on the raw value,
   missing optional columns (e.g. no `abstract_inverted_index`), prefixed extra columns
   (ignored or passed through), works in several partitions (L5a), and no
   `_dataset.json` (D4).
@@ -330,6 +338,10 @@ See the published reports: <https://openalexpro.github.io/openalexPro_Ecosystem/
 
 ## Changes
 
+- **0.2** (2026-12-02) I1: OpenAlex IDs are bare (`W…`), not URLs, in line with the
+  other writers' ids; K4 and I7 follow. Readers match ids on `eco_id_key()` (A2), so
+  0.1 corpora with URLs still link
+  ([#8](https://github.com/openalexPro/openalexPro_Ecosystem/issues/8)).
 - **0.1** (2026-12-02) P8: settings and API keys via openalexEcosystemCore; P9: R ≥ 4.5
   ([#8](https://github.com/openalexPro/openalexPro_Ecosystem/issues/8)).
 - **0.1** (2026-11-27) First draft; §8 for analysis and processing packages

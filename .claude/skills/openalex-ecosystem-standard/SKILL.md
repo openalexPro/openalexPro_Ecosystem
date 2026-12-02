@@ -36,7 +36,9 @@ Mostly packages that read corpora (§8):
   `abstract_inverted_index`) in the scratchpad. Errors, or records lost without a
   message, are failures.
 - **A2, id handling**: `check_package()` lists suspicious lines (`"^W"`,
-  `openalex.org/W`, …); decide which assume OpenAlex ids.
+  `openalex.org/W`, …); decide which assume OpenAlex ids. Ids must be joined on
+  `openalexEcosystemCore::eco_id_key()`, so bare `W…` (standard 0.2) and URL ids
+  (0.1) match.
 - **T3** (relations as the link table), **C1** (non-OpenAlex records converted or
   reported), **D4** (no `_dataset.json` required), **L5a/L5c** (partition keys), **Q2**
   (`_query.json` enough to repeat the download): read the code.
