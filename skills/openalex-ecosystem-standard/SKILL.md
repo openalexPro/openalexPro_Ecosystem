@@ -27,6 +27,10 @@ Each returns one row per rule: `rule, level, status (pass/fail/n/a/not verified/
 evidence, fix`. Never modify the corpus or package you check; build anything you need
 (e.g. a corpus from the package's `<prefix>_example_corpus()`) in the scratchpad.
 
+When writing or changing package code, format and lint it with the ecosystem's
+settings (`air.toml`, `jarl.toml` in the package root): `air format` on the changed R
+files and `jarl check .` must pass. Details in `openalex-compliance-fix`.
+
 ## What is left for you (status `manual`, or `partly` automated)
 
 Mostly packages that read corpora (§8):

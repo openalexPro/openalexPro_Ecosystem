@@ -36,7 +36,8 @@ MUST before SHOULD; within that, the order below — each step unblocks the next
    registered prefix; if there is none, stop and ask the user to register one in
    STANDARD.md I5). It adds `Config/openalexPro/standard` (P2), Suggests, a stub of
    `<prefix>_example_corpus()` (P7), `tests/testthat/test-compliance.R` (P4) and the
-   PR-check workflow (`fail-on: none`). It never overwrites; read its messages.
+   PR-check workflow (`fail-on: none`), plus the ecosystem's `air.toml` and `jarl.toml`.
+   It never overwrites; read its messages.
    openalexAPI and openalexEcosystemCore are on the openalexpro r-universe; add both to `Remotes:` as well
    (`openalexPro/openalexPro_Ecosystem/pkg/openalexEcosystemCore`, `openalexPro/openalexAPI`),
    or CI cannot install them and the compliance tests are silently skipped.
@@ -70,10 +71,30 @@ MUST before SHOULD; within that, the order below — each step unblocks the next
    checked with `eco_check_key()`; never store keys. P9: `R (>= 4.5)` in Depends.
 5. **SHOULD rules** — only after every MUST passes, and only those the user wants now.
 
-After each step: `devtools::document()`, `devtools::test()`, re-run
-`compliance_report()`; commit per rule or small group, message
+After each step: format and lint the R files you changed (see below),
+`devtools::document()`, `devtools::test()`, re-run `compliance_report()`; commit per
+rule or small group, message
 `fix(compliance): <rule> <what>` and `Refs openalexPro/openalexPro_Ecosystem#6` plus any
 package issue. Don't touch tests to make them pass; fix the code.
+
+## Formatting and linting
+
+Every package has the ecosystem's `air.toml` and `jarl.toml` (from `use_compliance()`;
+copy them from openalexEcosystemCore if missing). Before each commit, in the package
+root:
+
+```sh
+air format R/changed.R tests/testthat/test-changed.R   # the R files you changed
+jarl check .                                           # must pass; --fix for safe fixes
+```
+
+- Fix lints in the code. Where a lint is wrong for that line, suppress it there with a
+  reason: `# jarl-ignore <rule>: <reason>`. Don't add rules to `jarl.toml` in one
+  package; propose a change to the shared settings (`style_config()` in
+  openalexEcosystemCore) instead.
+- A package not yet formatted with air gets one commit `style: air format` of the whole
+  package, before any other change, so later diffs stay readable.
+- jarl 0.7 or later is needed (`per-file-ignores`, `undesirable_operator`).
 
 ## Stop and ask
 
