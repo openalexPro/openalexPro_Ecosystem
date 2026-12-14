@@ -16,7 +16,7 @@
 #
 # ORDER MATTERS for the r-package rows: this is dependency order. `make
 # install`, `make test` and `make check` walk the file top to bottom, so
-# openalexPro must come first. Keep the support rows at the end.
+# openalexEcosystemCore (imported by the others) and openalexPro must come first. Keep the support rows at the end.
 #
 # URLs are SSH throughout so pushes do not prompt. Note that some existing
 # local clones still use HTTPS remotes — see ecosystem.md ("Remote URLs").
@@ -28,6 +28,7 @@
 # openalexpro.r-universe.dev (r-universe build config).
 #
 # name	url	branch	kind
+openalexEcosystemCore	git@github.com:openalexPro/openalexEcosystemCore.git	dev	r-package
 openalexPro	git@github.com:openalexPro/openalexPro.git	dev	r-package
 openalexSnapshot	git@github.com:openalexPro/openalexSnapshot.git	dev	r-package
 openalexConvert	git@github.com:openalexPro/openalexConvert.git	dev	r-package

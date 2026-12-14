@@ -42,7 +42,7 @@ jobs:
           dependencies: '"hard"'
           # PRs into dev / pushes to dev: openalexPro and openalexAPI from dev; else r-universe and openalexAPI@main
           extra-packages: |
-            github::openalexPro/openalexPro_Ecosystem/pkg/openalexEcosystemCore
+            github::openalexPro/openalexEcosystemCore
             any::pkgload
             github::openalexPro/openalexAPI@${{ (github.base_ref || github.ref_name) == 'dev' && 'dev' || 'main' }}
             ${{ (github.base_ref || github.ref_name) == 'dev' && 'github::openalexPro/openalexPro@dev' || '' }}

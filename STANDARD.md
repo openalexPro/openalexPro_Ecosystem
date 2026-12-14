@@ -10,8 +10,8 @@ then their reports show where they differ.)
 
 MUST / SHOULD / MAY as in RFC 2119; each rule has one level, the first of these words
 in it ("MUST NOT" counts as MUST). Text without a rule id is explanation, not a rule.
-The rules are checked by the R package **openalexEcosystemCore** (`pkg/openalexEcosystemCore/`,
-usable in package tests), and the reports are published at
+The rules are checked by the R package **openalexEcosystemCore**
+(<https://github.com/openalexPro/openalexEcosystemCore>, usable in package tests), and the reports are published at
 <https://openalexpro.github.io/openalexPro_Ecosystem/> (daily, for every watched
 package's `main` and `dev`). Three Claude skills in `.claude/skills/` add what code
 cannot do: `openalex-ecosystem-standard` (review), `openalex-compliance-report`

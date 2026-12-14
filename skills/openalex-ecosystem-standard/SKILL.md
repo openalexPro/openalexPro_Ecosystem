@@ -11,11 +11,12 @@ The rules live in `STANDARD.md` at the root of the openalexPro_Ecosystem repo
 (`~/GitHub/openalexPro_Ecosystem/STANDARD.md`). **Read it first, every time.** Rule
 ids (L1, S1, D3, …) come from it, so cite them.
 
-The automatable checks are code: the R package **openalexEcosystemCore** in
-`pkg/openalexEcosystemCore/` of that repo. Use it; do not re-implement its queries.
+The automatable checks are code: the R package **openalexEcosystemCore**
+(<https://github.com/openalexPro/openalexEcosystemCore>, cloned into
+`~/GitHub/openalexPro_Ecosystem/openalexEcosystemCore`). Use it; do not re-implement its queries.
 
 ```r
-pkgload::load_all("~/GitHub/openalexPro_Ecosystem/pkg/openalexEcosystemCore")  # or library(openalexEcosystemCore)
+pkgload::load_all("~/GitHub/openalexPro_Ecosystem/openalexEcosystemCore")  # or library(openalexEcosystemCore)
 check_corpus("<project>/<corpus>")          # §1–§5, §7, API; kind = "transformer" adds T1/T2
 check_annotation("<project>/<prefix>_<name>", corpus = "<project>/<corpus>")  # N1–N3, T2
 check_package("<package source>")           # P1–P9, I5/I7, kind detection, A1/A2 hints

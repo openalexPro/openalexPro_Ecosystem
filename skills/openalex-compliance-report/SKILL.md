@@ -7,8 +7,8 @@ metadata:
 
 # Ecosystem compliance report
 
-Reports are produced by **openalexEcosystemCore** (`pkg/openalexEcosystemCore/` in the
-openalexPro_Ecosystem repo, `~/GitHub/openalexPro_Ecosystem`) and published at
+Reports are produced by **openalexEcosystemCore** (its own repository
+<https://github.com/openalexPro/openalexEcosystemCore>, cloned into `~/GitHub/openalexPro_Ecosystem/openalexEcosystemCore`) and published at
 <https://openalexpro.github.io/openalexPro_Ecosystem/>. The `compliance` workflow
 re-checks the `main` and `dev` branches of every watched package daily at 00:00 UTC
 when the branch, `STANDARD.md` or the checker changed. Watched = the r-package rows of
@@ -22,7 +22,7 @@ when the branch, `STANDARD.md` or the checker changed. Watched = the r-package r
   The report lands in `compliance/<owner>/<repo>/<branch>.md` and on the page.
 - **Locally, e.g. for a package not yet public or a work-in-progress branch:**
   ```r
-  pkgload::load_all("~/GitHub/openalexPro_Ecosystem/pkg/openalexEcosystemCore")
+  pkgload::load_all("~/GitHub/openalexPro_Ecosystem/openalexEcosystemCore")
   compliance_report("<package source>", output = "<scratchpad>/report",
                     repo = "<owner/name>", ref = "<branch>", commit = "<sha>",
                     manifest = "~/GitHub/openalexPro_Ecosystem/repos.tsv")

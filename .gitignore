@@ -4,6 +4,7 @@
 # Listed explicitly rather than by wildcard, so a genuinely new top-level
 # file is never silently ignored.
 
+/openalexEcosystemCore/
 /openalexPro/
 /openalexSnapshot/
 /openalexConvert/

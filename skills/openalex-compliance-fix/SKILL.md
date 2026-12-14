@@ -8,8 +8,9 @@ metadata:
 # Fix a package's compliance with STANDARD.md
 
 `STANDARD.md` (root of `~/GitHub/openalexPro_Ecosystem`) is the contract; the checker
-and helpers are the R package **openalexEcosystemCore** in `pkg/openalexEcosystemCore/` of that
-repo. Read STANDARD.md and the package's current report first. Published reports:
+and helpers are the R package **openalexEcosystemCore**
+(<https://github.com/openalexPro/openalexEcosystemCore>, cloned into
+`~/GitHub/openalexPro_Ecosystem/openalexEcosystemCore`). Read STANDARD.md and the package's current report first. Published reports:
 <https://openalexpro.github.io/openalexPro_Ecosystem/>; open `compliance` issues in the
 package repository may cover the same fixes — link them in the PR.
 
@@ -20,7 +21,7 @@ package repository may cover the same fixes — link them in the PR.
    or `dev` directly. Leave unrelated local changes alone.
 2. Fresh baseline, so you fix what the code actually does today:
    ```r
-   pkgload::load_all("~/GitHub/openalexPro_Ecosystem/pkg/openalexEcosystemCore")
+   pkgload::load_all("~/GitHub/openalexPro_Ecosystem/openalexEcosystemCore")
    # inside the package clone, so the package is "."
    r <- compliance_report(".", repo = "openalexPro/<package>", ref = "<branch>",
                           manifest = c("~/GitHub/openalexPro_Ecosystem/repos.tsv",
@@ -39,7 +40,7 @@ MUST before SHOULD; within that, the order below — each step unblocks the next
    PR-check workflow (`fail-on: none`), plus the ecosystem's `air.toml` and `jarl.toml`.
    It never overwrites; read its messages.
    openalexAPI and openalexEcosystemCore are on the openalexpro r-universe; add both to `Remotes:` as well
-   (`openalexPro/openalexPro_Ecosystem/pkg/openalexEcosystemCore`, `openalexPro/openalexAPI`),
+   (`openalexPro/openalexEcosystemCore`, `openalexPro/openalexAPI`),
    or CI cannot install them and the compliance tests are silently skipped.
 2. **Example corpus (P7)** — implement the stub: a few records from data shipped in
    `inst/extdata` (no network, no API key), written with the package's own corpus

@@ -13,11 +13,12 @@ FORCE=${FORCE:-false}
 STATE=compliance/state.json
 
 STANDARD=$(git hash-object STANDARD.md)
-CHECKER=$(git rev-parse -q --verify HEAD:pkg/openalexEcosystemCore || echo uncommitted)
-
 # Heads of the ecosystem dependencies the check installs (compliance.yml): a change in
 # them re-checks the packages too. dev checks use the dev branches, everything else main.
 branch_head() { git ls-remote "https://github.com/$1.git" "refs/heads/$2" 2>/dev/null | cut -c1-12; }
+# the checker: openalexEcosystemCore@main, its own repository
+CHECKER=$(branch_head openalexPro/openalexEcosystemCore main)
+CHECKER=${CHECKER:-unknown}
 DEPS_dev="$(branch_head openalexPro/openalexPro dev)-$(branch_head openalexPro/openalexAPI dev)"
 DEPS_main="$(branch_head openalexPro/openalexPro main)-$(branch_head openalexPro/openalexAPI main)"
 
