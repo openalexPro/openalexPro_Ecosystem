@@ -1,17 +1,17 @@
 {
   "meta": {
     "package": "openalexSnapshot",
-    "version": "0.3.6",
+    "version": "0.4.0",
     "repo": "openalexPro/openalexSnapshot",
     "ref": "main",
-    "commit": "1d01985231be0032f3f81360252667d2cecf7645",
-    "standard": "0.1",
-    "checker": "0.1.0",
+    "commit": "80ac86f58e62279e188b00234e2049c59253547e",
+    "standard": "0.2",
+    "checker": "0.2.0",
     "kind": "transformer",
     "prefix": "snapshot",
     "corpus": "no example corpus (P7)",
     "must_open": 1,
-    "should_open": 1,
+    "should_open": 0,
     "verdict": "not compliant"
   },
   "results": [
@@ -235,9 +235,9 @@
     {
       "rule": "P2a",
       "level": "SHOULD",
-      "status": "fail",
-      "evidence": "no `Config/openalexPro/standard`",
-      "fix": "add `Config/openalexPro/standard: 0.1`"
+      "status": "pass",
+      "evidence": "standard 0.2",
+      "fix": ""
     },
     {
       "rule": "P3",
@@ -282,6 +282,34 @@
       "fix": ""
     },
     {
+      "rule": "P8",
+      "level": "MUST",
+      "status": "pass",
+      "evidence": "settings registered with eco_register()",
+      "fix": ""
+    },
+    {
+      "rule": "P9",
+      "level": "MUST",
+      "status": "pass",
+      "evidence": "`R (>= 4.5)`",
+      "fix": ""
+    },
+    {
+      "rule": "P10",
+      "level": "MUST",
+      "status": "pass",
+      "evidence": "argument names follow P10",
+      "fix": ""
+    },
+    {
+      "rule": "P11",
+      "level": "SHOULD",
+      "status": "pass",
+      "evidence": "`openalex-snapshot`",
+      "fix": ""
+    },
+    {
       "rule": "K1",
       "level": "MUST",
       "status": "not verified",
@@ -306,14 +334,14 @@
       "rule": "A1",
       "level": "MUST",
       "status": "manual",
-      "evidence": "review writes for targets inside the input corpus: `R/build_citation_index.R:155`, `R/build_citation_index.R:215`, `R/build_citation_index.R:264`, `R/build_citation_index.R:319`, `R/build_citation_index.R:349`, … (20 in all)",
+      "evidence": "review writes for targets inside the input corpus: `R/build_citation_index.R:172`, `R/build_citation_index.R:251`, `R/build_citation_index.R:328`, `R/build_citation_index.R:418`, `R/build_citation_index.R:462`, … (20 in all)",
       "fix": ""
     },
     {
       "rule": "A2",
       "level": "MUST",
       "status": "manual",
-      "evidence": "review id handling that may assume OpenAlex ids: `R/build_citation_index.R:377`, `R/build_citation_index.R:378`",
+      "evidence": "review id handling that may assume OpenAlex ids: `R/build_citation_index.R:515`, `R/build_citation_index.R:516`",
       "fix": ""
     },
     {

@@ -1,10 +1,10 @@
 # Compliance report: openalexPro
 
 - **Verdict:** 🟢 compliant (0 MUST, 0 SHOULD to fix)
-- **Package:** openalexPro 0.20.0 &middot; [openalexPro/openalexPro](https://github.com/openalexPro/openalexPro) @ main 853f6de
+- **Package:** openalexPro 0.21.0 &middot; [openalexPro/openalexPro](https://github.com/openalexPro/openalexPro) @ main 9c1fea2
 - **Kind:** writer (prefix `oapro`)
 - **Corpus:** built with `oapro_example_corpus()`
-- **Standard:** [STANDARD.md](https://github.com/openalexPro/openalexPro_Ecosystem/blob/main/STANDARD.md) 0.1 (checker openalexStandard 0.1.0)
+- **Standard:** [STANDARD.md](https://github.com/openalexPro/openalexPro_Ecosystem/blob/main/STANDARD.md) 0.2 (checker openalexEcosystemCore 0.2.0)
 
 🔴 MUST fails · 🟡 SHOULD fails or needs review · 🟢 passes · ⚪ n/a or not checked
 
@@ -19,7 +19,7 @@ The code cannot check these; a person has to.
 - 🟡 **Q2** (SHOULD): _query.json is enough to repeat the download. is `_query.json` enough to repeat the download? (review)
 
 <details markdown="1">
-<summary>All 51 rules</summary>
+<summary>All 55 rules</summary>
 
 | Rule | Level | Status | Details | Fix |
 |---|---|---|---|---|
@@ -40,30 +40,34 @@ The code cannot check these; a person has to.
 | D2 | MUST | 🟢 pass |  |  |
 | D3 | MUST | 🟢 pass |  |  |
 | D4 | MUST | ⚪ n/a | applies to consumer, transformer, annotator |  |
-| D5 | MUST | 🟢 pass | sha256:e98e3371e17f5c3ad95088001ba755d380ab0e9b1bf39c3f72306d1348b31784 |  |
+| D5 | MUST | 🟢 pass | sha256:95cd6ff5f701a9c2d8fa205789cb81d9daa7b6e934117ec9ccfe309b08d66eac |  |
 | Q1 | MUST | 🟢 pass |  |  |
 | Q2 | SHOULD | 🟡 manual | is `_query.json` enough to repeat the download? (review) |  |
 | Q3 | SHOULD | 🟢 pass |  |  |
 | Q4 | MUST | 🟢 pass | present in the delivered corpus |  |
 | I1 | MUST | 🟢 pass | 2 OpenAlex ids |  |
 | I2 | MUST | ⚪ n/a | only OpenAlex ids |  |
-| I3 | MUST | 🟢 pass | `https://openalex.org/<id>` |  |
+| I3 | MUST | 🟢 pass | `<id>` |  |
 | I4 | SHOULD | 🟢 pass |  |  |
 | I5 | MUST | 🟢 pass | `oapro` |  |
 | I6 | SHOULD | 🟢 pass |  |  |
 | I7 | MUST | 🟢 pass |  |  |
 | P1 | MUST | 🟢 pass | `openalexPro` |  |
 | P2 | MUST | ⚪ n/a | does not use openalexPro |  |
-| P2a | SHOULD | 🟢 pass | standard 0.1 |  |
+| P2a | SHOULD | 🟢 pass | standard 0.2 |  |
 | P3 | MUST | ⚪ n/a | applies to `openalexImport*` packages |  |
-| P4 | MUST | 🟢 pass | test: testthat/test-031-ecosystem_standard.R:12 |  |
+| P4 | MUST | 🟢 pass | test: testthat/test-031-ecosystem_standard.R:17 |  |
 | P6 | MUST | 🟢 pass | MIT; listed |  |
 | P6a | SHOULD | 🟢 pass | CITATION.cff; pkgdown (dev/main branches not checked) |  |
 | P7 | MUST | 🟢 pass | `oapro_example_corpus()` |  |
 | P7a | MUST | ⚪ n/a | applies to annotator |  |
+| P8 | MUST | 🟢 pass | settings registered with eco_register() |  |
+| P9 | MUST | 🟢 pass | `R (>= 4.5)` |  |
+| P10 | MUST | 🟢 pass | argument names follow P10 |  |
+| P11 | SHOULD | 🟢 pass | `openalex-pro` |  |
 | K1 | MUST | 🟢 pass | 1 link file(s) |  |
 | K2 | MUST | 🟢 pass |  |  |
-| K4 | MUST | 🟢 pass | 0 outside end(s), all DOI/URL/`<scheme>:` |  |
+| K4 | MUST | 🟢 pass | 0 outside end(s), all DOI/URL/`W<n>`/`<scheme>:` |  |
 | A1 | MUST | ⚪ n/a | applies to consumer, transformer, annotator |  |
 | A2 | MUST | ⚪ n/a | applies to consumer, transformer, annotator |  |
 | T1 | MUST | ⚪ n/a | applies to transformer |  |

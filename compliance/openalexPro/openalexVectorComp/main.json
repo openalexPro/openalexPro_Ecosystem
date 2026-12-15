@@ -1,17 +1,17 @@
 {
   "meta": {
     "package": "openalexVectorComp",
-    "version": "0.3.6",
+    "version": "0.4.0",
     "repo": "openalexPro/openalexVectorComp",
     "ref": "main",
-    "commit": "ca5f168e132e87d90065a959b754a118b99bdbf2",
-    "standard": "0.1",
-    "checker": "0.1.0",
+    "commit": "7ea49ede9a7c7d4f77d7583132a00b15e026d0ab",
+    "standard": "0.2",
+    "checker": "0.2.0",
     "kind": "annotator",
     "prefix": "vectorcomp",
     "corpus": "no example annotation (P7a)",
     "must_open": 1,
-    "should_open": 1,
+    "should_open": 0,
     "verdict": "not compliant"
   },
   "results": [
@@ -235,9 +235,9 @@
     {
       "rule": "P2a",
       "level": "SHOULD",
-      "status": "fail",
-      "evidence": "no `Config/openalexPro/standard`",
-      "fix": "add `Config/openalexPro/standard: 0.1`"
+      "status": "pass",
+      "evidence": "standard 0.2",
+      "fix": ""
     },
     {
       "rule": "P3",
@@ -282,6 +282,34 @@
       "fix": "export it: annotates a given corpus offline, returns the annotation folder"
     },
     {
+      "rule": "P8",
+      "level": "MUST",
+      "status": "pass",
+      "evidence": "settings registered with eco_register()",
+      "fix": ""
+    },
+    {
+      "rule": "P9",
+      "level": "MUST",
+      "status": "pass",
+      "evidence": "`R (>= 4.5)`",
+      "fix": ""
+    },
+    {
+      "rule": "P10",
+      "level": "MUST",
+      "status": "pass",
+      "evidence": "argument names follow P10",
+      "fix": ""
+    },
+    {
+      "rule": "P11",
+      "level": "SHOULD",
+      "status": "pass",
+      "evidence": "`openalex-vectorcomp`",
+      "fix": ""
+    },
+    {
       "rule": "K1",
       "level": "MUST",
       "status": "n/a",
@@ -306,7 +334,7 @@
       "rule": "A1",
       "level": "MUST",
       "status": "manual",
-      "evidence": "review writes for targets inside the input corpus: `R/batch_collect_openai.R:33`, `R/batch_collect_openai.R:106`, `R/batch_openai_helpers.R:435`, `R/batch_openai_helpers.R:440`, `R/batch_openai_helpers.R:441`, … (27 in all)",
+      "evidence": "review writes for targets inside the input corpus: `R/batch_collect_openai.R:42`, `R/batch_collect_openai.R:120`, `R/batch_openai_helpers.R:567`, `R/batch_openai_helpers.R:572`, `R/batch_openai_helpers.R:573`, … (27 in all)",
       "fix": ""
     },
     {

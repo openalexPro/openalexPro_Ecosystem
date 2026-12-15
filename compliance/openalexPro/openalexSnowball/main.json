@@ -1,17 +1,17 @@
 {
   "meta": {
     "package": "openalexSnowball",
-    "version": "0.15.6",
+    "version": "0.16.0",
     "repo": "openalexPro/openalexSnowball",
     "ref": "main",
-    "commit": "9eb7f1a694f6fa08ecbb550d979fe51e74d27920",
-    "standard": "0.1",
-    "checker": "0.1.0",
+    "commit": "0943a6092995176b24aa84c8fe4a685a46d9f964",
+    "standard": "0.2",
+    "checker": "0.2.0",
     "kind": "transformer",
     "prefix": "snowball",
     "corpus": "no example corpus (P7)",
     "must_open": 1,
-    "should_open": 1,
+    "should_open": 0,
     "verdict": "not compliant"
   },
   "results": [
@@ -235,9 +235,9 @@
     {
       "rule": "P2a",
       "level": "SHOULD",
-      "status": "fail",
-      "evidence": "no `Config/openalexPro/standard`",
-      "fix": "add `Config/openalexPro/standard: 0.1`"
+      "status": "pass",
+      "evidence": "standard 0.2",
+      "fix": ""
     },
     {
       "rule": "P3",
@@ -282,6 +282,34 @@
       "fix": ""
     },
     {
+      "rule": "P8",
+      "level": "MUST",
+      "status": "pass",
+      "evidence": "settings registered with eco_register()",
+      "fix": ""
+    },
+    {
+      "rule": "P9",
+      "level": "MUST",
+      "status": "pass",
+      "evidence": "`R (>= 4.5)`",
+      "fix": ""
+    },
+    {
+      "rule": "P10",
+      "level": "MUST",
+      "status": "pass",
+      "evidence": "argument names follow P10",
+      "fix": ""
+    },
+    {
+      "rule": "P11",
+      "level": "SHOULD",
+      "status": "pass",
+      "evidence": "`openalex-snowball`",
+      "fix": ""
+    },
+    {
       "rule": "K1",
       "level": "MUST",
       "status": "not verified",
@@ -306,7 +334,7 @@
       "rule": "A1",
       "level": "MUST",
       "status": "manual",
-      "evidence": "review writes for targets inside the input corpus: `R/pro_snowball_extract_edges.R:65`, `R/pro_snowball_extract_edges.R:77`, `R/pro_snowball_extract_edges.R:103`, `R/pro_snowball_get_nodes.R:88`, `R/pro_snowball_get_nodes.R:111`, … (16 in all)",
+      "evidence": "review writes for targets inside the input corpus: `R/pro_snowball_extract_edges.R:65`, `R/pro_snowball_extract_edges.R:77`, `R/pro_snowball_extract_edges.R:107`, `R/pro_snowball_get_nodes.R:94`, `R/pro_snowball_get_nodes.R:122`, … (16 in all)",
       "fix": ""
     },
     {

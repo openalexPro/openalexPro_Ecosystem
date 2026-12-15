@@ -4,9 +4,9 @@
     "version": "0.0.0.9000",
     "repo": "openalexPro/openalexImportZenodo",
     "ref": "dev",
-    "commit": "a155acc8cb078b350664ad80f6683e3ac7783ca6",
-    "standard": "0.1",
-    "checker": "0.1.0",
+    "commit": "ec043cb46a7ebd3925af942adff81d5186d859d5",
+    "standard": "0.2",
+    "checker": "0.2.0",
     "kind": "writer",
     "prefix": "zenodo",
     "corpus": "built with `zenodo_example_corpus()`",
@@ -236,7 +236,7 @@
       "rule": "P2a",
       "level": "SHOULD",
       "status": "pass",
-      "evidence": "standard 0.1",
+      "evidence": "standard 0.2",
       "fix": ""
     },
     {
@@ -282,6 +282,34 @@
       "fix": ""
     },
     {
+      "rule": "P8",
+      "level": "MUST",
+      "status": "pass",
+      "evidence": "settings registered with eco_register()",
+      "fix": ""
+    },
+    {
+      "rule": "P9",
+      "level": "MUST",
+      "status": "pass",
+      "evidence": "`R (>= 4.5)`",
+      "fix": ""
+    },
+    {
+      "rule": "P10",
+      "level": "MUST",
+      "status": "pass",
+      "evidence": "argument names follow P10",
+      "fix": ""
+    },
+    {
+      "rule": "P11",
+      "level": "SHOULD",
+      "status": "pass",
+      "evidence": "`openalex-importzenodo`",
+      "fix": ""
+    },
+    {
       "rule": "K1",
       "level": "MUST",
       "status": "pass",
@@ -299,7 +327,7 @@
       "rule": "K4",
       "level": "MUST",
       "status": "pass",
-      "evidence": "3 outside end(s), all DOI/URL/`<scheme>:`",
+      "evidence": "3 outside end(s), all DOI/URL/`W<n>`/`<scheme>:`",
       "fix": ""
     },
     {

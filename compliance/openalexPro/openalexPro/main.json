@@ -1,12 +1,12 @@
 {
   "meta": {
     "package": "openalexPro",
-    "version": "0.20.0",
+    "version": "0.21.0",
     "repo": "openalexPro/openalexPro",
     "ref": "main",
-    "commit": "853f6de573338f5af6819efa39ab10e1868aa21d",
-    "standard": "0.1",
-    "checker": "0.1.0",
+    "commit": "9c1fea2ab725a952d42f2b4e056de6d111732ae0",
+    "standard": "0.2",
+    "checker": "0.2.0",
     "kind": "writer",
     "prefix": "oapro",
     "corpus": "built with `oapro_example_corpus()`",
@@ -138,7 +138,7 @@
       "rule": "D5",
       "level": "MUST",
       "status": "pass",
-      "evidence": "sha256:e98e3371e17f5c3ad95088001ba755d380ab0e9b1bf39c3f72306d1348b31784",
+      "evidence": "sha256:95cd6ff5f701a9c2d8fa205789cb81d9daa7b6e934117ec9ccfe309b08d66eac",
       "fix": ""
     },
     {
@@ -187,7 +187,7 @@
       "rule": "I3",
       "level": "MUST",
       "status": "pass",
-      "evidence": "`https://openalex.org/<id>`",
+      "evidence": "`<id>`",
       "fix": ""
     },
     {
@@ -236,7 +236,7 @@
       "rule": "P2a",
       "level": "SHOULD",
       "status": "pass",
-      "evidence": "standard 0.1",
+      "evidence": "standard 0.2",
       "fix": ""
     },
     {
@@ -250,7 +250,7 @@
       "rule": "P4",
       "level": "MUST",
       "status": "pass",
-      "evidence": "test: testthat/test-031-ecosystem_standard.R:12",
+      "evidence": "test: testthat/test-031-ecosystem_standard.R:17",
       "fix": ""
     },
     {
@@ -282,6 +282,34 @@
       "fix": ""
     },
     {
+      "rule": "P8",
+      "level": "MUST",
+      "status": "pass",
+      "evidence": "settings registered with eco_register()",
+      "fix": ""
+    },
+    {
+      "rule": "P9",
+      "level": "MUST",
+      "status": "pass",
+      "evidence": "`R (>= 4.5)`",
+      "fix": ""
+    },
+    {
+      "rule": "P10",
+      "level": "MUST",
+      "status": "pass",
+      "evidence": "argument names follow P10",
+      "fix": ""
+    },
+    {
+      "rule": "P11",
+      "level": "SHOULD",
+      "status": "pass",
+      "evidence": "`openalex-pro`",
+      "fix": ""
+    },
+    {
       "rule": "K1",
       "level": "MUST",
       "status": "pass",
@@ -299,7 +327,7 @@
       "rule": "K4",
       "level": "MUST",
       "status": "pass",
-      "evidence": "0 outside end(s), all DOI/URL/`<scheme>:`",
+      "evidence": "0 outside end(s), all DOI/URL/`W<n>`/`<scheme>:`",
       "fix": ""
     },
     {

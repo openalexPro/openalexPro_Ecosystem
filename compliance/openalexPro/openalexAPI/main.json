@@ -1,12 +1,12 @@
 {
   "meta": {
     "package": "openalexAPI",
-    "version": "0.1.6",
+    "version": "0.1.7",
     "repo": "openalexPro/openalexAPI",
     "ref": "main",
-    "commit": "b0b9901e55462c34080853a1f0c9f8a8a1e4d97e",
-    "standard": "0.1",
-    "checker": "0.1.0",
+    "commit": "4003a966d27dbda489b404714df24e7ae128b105",
+    "standard": "0.2",
+    "checker": "0.2.0",
     "kind": "consumer",
     "prefix": null,
     "corpus": "not a writer or transformer: no corpus built",
@@ -236,7 +236,7 @@
       "rule": "P2a",
       "level": "SHOULD",
       "status": "pass",
-      "evidence": "standard 0.1",
+      "evidence": "standard 0.2",
       "fix": ""
     },
     {
@@ -282,6 +282,34 @@
       "fix": ""
     },
     {
+      "rule": "P8",
+      "level": "MUST",
+      "status": "pass",
+      "evidence": "no own settings found",
+      "fix": ""
+    },
+    {
+      "rule": "P9",
+      "level": "MUST",
+      "status": "pass",
+      "evidence": "`R (>= 4.5)`",
+      "fix": ""
+    },
+    {
+      "rule": "P10",
+      "level": "MUST",
+      "status": "pass",
+      "evidence": "argument names follow P10",
+      "fix": ""
+    },
+    {
+      "rule": "P11",
+      "level": "SHOULD",
+      "status": "pass",
+      "evidence": "`openalex-api`",
+      "fix": ""
+    },
+    {
       "rule": "K1",
       "level": "MUST",
       "status": "n/a",
@@ -306,7 +334,7 @@
       "rule": "A1",
       "level": "MUST",
       "status": "manual",
-      "evidence": "review writes for targets inside the input corpus: `R/corpus.R:53`, `R/corpus.R:64`, `R/corpus.R:67`, `R/corpus.R:486`",
+      "evidence": "review writes for targets inside the input corpus: `R/corpus.R:61`, `R/corpus.R:80`, `R/corpus.R:86`, `R/corpus.R:698`",
       "fix": ""
     },
     {
