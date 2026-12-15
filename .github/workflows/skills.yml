@@ -1,0 +1,42 @@
+# Checks the ecosystem skills (skills/) and the core package's rule data:
+# SKILL.md frontmatter, names, `metadata: type`, and that every skill a skill
+# names in backticks exists (openalexEcosystemCore::check_skills(); STANDARD.md P11).
+name: skills
+
+on:
+  push:
+    branches: [main]
+    paths: ["skills/**", "STANDARD.md", "repos.tsv"]
+  pull_request:
+    paths: ["skills/**", "STANDARD.md", "repos.tsv"]
+
+permissions:
+  contents: read
+
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_PAT: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      # the core package is its own repository; checked out where a local clone sits,
+      # so its tests find STANDARD.md, skills/ and repos.tsv at ../../../
+      - uses: actions/checkout@v4
+        with:
+          repository: openalexPro/openalexEcosystemCore
+          path: openalexEcosystemCore
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+          extra-repositories: https://openalexpro.r-universe.dev
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          working-directory: openalexEcosystemCore
+          extra-packages: any::devtools
+      - name: Check skills and rule data
+        shell: Rscript {0}
+        run: |
+          r <- as.data.frame(devtools::test("openalexEcosystemCore", filter = "skills|standard_sync",
+                                            reporter = "summary", stop_on_failure = TRUE))

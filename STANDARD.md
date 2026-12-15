@@ -1,6 +1,6 @@
 # openalexPro Ecosystem Standard
 
-**Version:** 0.1 (draft) · **Issue:** [openalexPro_Ecosystem#3](https://github.com/openalexPro/openalexPro_Ecosystem/issues/3)
+**Version:** 0.2 (draft) · **Issue:** [openalexPro_Ecosystem#3](https://github.com/openalexPro/openalexPro_Ecosystem/issues/3)
 
 What a package must do to be part of the openalexPro ecosystem. The goal: **any corpus
 works with any consumer**. openalexPro is the reference **writer**, openalexAPI the
@@ -10,13 +10,13 @@ then their reports show where they differ.)
 
 MUST / SHOULD / MAY as in RFC 2119; each rule has one level, the first of these words
 in it ("MUST NOT" counts as MUST). Text without a rule id is explanation, not a rule.
-The rules are checked by the R package **openalexStandard** (`pkg/openalexStandard/`,
-usable in package tests), and the reports are published at
+The rules are checked by the R package **openalexEcosystemCore**
+(<https://github.com/openalexPro/openalexEcosystemCore>, usable in package tests), and the reports are published at
 <https://openalexpro.github.io/openalexPro_Ecosystem/> (daily, for every watched
 package's `main` and `dev`). Three Claude skills in `.claude/skills/` add what code
 cannot do: `openalex-ecosystem-standard` (review), `openalex-compliance-report`
 (reports) and `openalex-compliance-fix` (fixing a package). A change to this document
-needs the same change in openalexStandard's rule data (`inst/extdata/`); its tests
+needs the same change in openalexEcosystemCore's rule data (`inst/extdata/`); its tests
 compare rule ids, levels, prefixes and schemes.
 
 "Partition" means a top-level `query=<name>/` folder throughout.
@@ -97,6 +97,14 @@ to compare or filter the queries of one project
 A plain-text `abstract` may be written instead of, or as well as,
 `abstract_inverted_index`.
 
+OpenAlex sometimes repeats a word as a key of `abstract_inverted_index`
+(`{"the": [0, 3], …, "the": [4]}`; about 0.3 % of works). A writer that stores the
+index as a `MAP` MUST merge the positions of a repeated key into one entry; a writer
+that builds the index from text (as importers may) MUST likewise give each word one
+key. A reader of an index stored as JSON text MUST NOT cast it straight to `MAP`
+(DuckDB ≥ 2.0 fails the whole query, older versions silently drop positions): read
+the pairs with `json_each()`, as `openalexPro::oa_works_abstract_sql()` does.
+
 ## 3. `_dataset.json` — dataset marker
 
 One per `<corpus>/` folder. It identifies the folder as an ecosystem corpus, says who
@@ -110,7 +118,7 @@ wrote it, and fingerprints its data.
 
   ```json
   {
-    "standard": "0.1",
+    "standard": "0.2",
     "type": "works",
     "writer": { "package": "openalexImportPolicy", "version": "0.2.0", "prefix": "policy" },
     "partition_keys": ["query"],
@@ -122,7 +130,7 @@ wrote it, and fingerprints its data.
   - `type` is `works` (a corpus) or `annotation` (N2).
   - `id_format` is the template of `id` (§5): literal text plus placeholders `<…>`;
     each placeholder stands for one part without `/` or `:`, the last one may contain
-    `:`. For OpenAlex records it is `"https://openalex.org/<id>"`.
+    `:`. For OpenAlex records it is `"<id>"`.
   - `content` is the fingerprint of the data (D5).
   - A corpus mixing writers has `"queries": {"<name>": {"writer": {…}, "id_format": "…"}}`
     **instead of** the top-level `writer` and `id_format`; whoever writes the last
@@ -134,7 +142,7 @@ wrote it, and fingerprints its data.
   `<relative path>\t<size in bytes>\t<SHA-256 of the file's last 65536 bytes>` (the
   Parquet footer: row counts, schema and column statistics). It changes whenever the
   data change, and not when the corpus is only copied (dates are not part of it).
-  `openalexStandard::write_dataset_json()` computes it.
+  `openalexEcosystemCore::write_dataset_json()` computes it.
 
 A reader that finds another `standard` version than its own reads the corpus anyway
 and warns.
@@ -156,7 +164,13 @@ track a corpus for changes (e.g. `targets`) should track `_dataset.json` (its
 
 ## 5. Identifiers
 
-- **I1** OpenAlex records MUST have the OpenAlex URL as `id` (`https://openalex.org/W…`).
+- **I1** OpenAlex records MUST have the bare OpenAlex ID as `id` (`W2741809807`, upper
+  case, without `https://openalex.org/`). The same holds for every OpenAlex entity ID
+  in the works columns (`referenced_works`, `related_works`, and the `id` of nested
+  authors, institutions, sources, topics, …): a letter followed by digits, bare.
+  Path-like OpenAlex IDs (`https://openalex.org/domains/2`, `…/keywords/…`,
+  `…/work-types/…`) stay as OpenAlex returns them. Corpora written under standard 0.1
+  (URL form) are still read: readers match with the ID key (A2).
 - **I2** Records from other sources MUST have `<prefix>:<part>[:<part>…]` as `id`. The
   first part is the writer's registered prefix (I5); the parts after it are the
   writer's choice (e.g. `policy:cbd:12345`, `zenodo:1234567`). No part contains `/`
@@ -169,13 +183,13 @@ track a corpus for changes (e.g. `targets`) should track `_dataset.json` (its
   (`openalex`, `doi`, `mag`, `pmid`, `pmcid`), the schemes of I7, and the writer's
   prefix. `ids.openalex` is set only once the record has been matched to OpenAlex.
 - **I5** A package that writes into the ecosystem (writers, transformers T1,
-  annotators N3) MUST use a prefix registered here (and in openalexStandard's
+  annotators N3) MUST use a prefix registered here (and in openalexEcosystemCore's
   `prefixes.csv`): lowercase `[a-z0-9]+`, not a scheme name (I7). The same prefix
   names its extra columns (S5).
 
   | Prefix | Package | Kind |
   |---|---|---|
-  | `oapro` | openalexPro (future extra columns; its IDs stay OpenAlex URLs, I1) | writer |
+  | `oapro` | openalexPro (future extra columns; its IDs stay bare OpenAlex IDs, I1) | writer |
   | `policy` | openalexImportPolicy | writer |
   | `zenodo` | openalexImportZenodo | writer |
   | `iisd` | openalexImportIISD (planned) | writer |
@@ -193,8 +207,8 @@ track a corpus for changes (e.g. `targets`) should track `_dataset.json` (its
   lowercase names of DataCite's `relatedIdentifierType` (`ark`, `arxiv`, `bibcode`,
   `doi`, `ean13`, `eissn`, `handle`, `igsn`, `isbn`, `issn`, `istc`, `lissn`, `lsid`,
   `pmid`, `purl`, `upc`, `url`, `urn`, `w3id`) plus `openalex`, `orcid`, `ror`. They
-  name `ids` keys (I4) and link ends outside the corpus (K4); `doi`, `url` and
-  `openalex` are always written as URLs there, never as `<scheme>:…`.
+  name `ids` keys (I4) and link ends outside the corpus (K4); `doi` and `url` are
+  always written as URLs there, `openalex` as the bare ID (I1), never as `<scheme>:…`.
 
 ## 6. Package requirements
 
@@ -205,24 +219,48 @@ track a corpus for changes (e.g. `targets`) should track `_dataset.json` (its
   `DESCRIPTION`, with the oldest version it works with.
 - **P2a** `DESCRIPTION` SHOULD declare the standard version the package follows
   (`Config/openalexPro/standard: 0.1`).
-- **P3** Import packages MUST export `<source>_as_corpus(…, out)`, which writes a
-  corpus following §1–§5 below the project folder `out` (as P7).
+- **P3** Import packages MUST export `<source>_as_corpus(…, output)`, which writes a
+  corpus following §1–§5 below the project folder `output` (as P7).
 - **P4** Import packages MUST have a test that writes a small corpus and runs
   `openalexAPI::prepare_corpus()` on it (skipped when openalexAPI is not installed).
 - **P6** A package MUST use the MIT licence and be listed by package name in
   `repos.tsv` (ecosystem packages) or `compliance/external.tsv` (third-party packages).
 - **P6a** A package SHOULD have a `dev` default branch with `main` for releases, a
   `CITATION.cff` and a pkgdown site.
-- **P7** Writer and transformer packages MUST export `<prefix>_example_corpus(out)`:
-  it writes a small corpus following §1–§7 below the project folder `out` (the corpus
+- **P7** Writer and transformer packages MUST export `<prefix>_example_corpus(output)`:
+  it writes a small corpus following §1–§7 below the project folder `output` (the corpus
   folder and its sibling `links/`) and returns the path of the corpus folder, offline —
   from data shipped in the package, no network, no API key. Tests (P4) and the
   compliance workflow ([#4](https://github.com/openalexPro/openalexPro_Ecosystem/issues/4))
   check this corpus. Shipped data must allow redistribution (e.g. CC0 metadata); say
   where it comes from in `data-raw/`.
-- **P7a** Annotator packages MUST export `<prefix>_example_annotation(out, corpus)`:
+- **P7a** Annotator packages MUST export `<prefix>_example_annotation(output, corpus)`:
   it annotates the corpus `corpus` (any compliant corpus) offline and writes the
-  annotation below the project folder `out`, returning its folder.
+  annotation below the project folder `output`, returning its folder.
+- **P8** A package MUST keep its user settings in openalexEcosystemCore: register them
+  in `.onLoad()` with `eco_register()`, read them with `eco_get()`; users change them
+  with `eco_set()` (saved across sessions). Not in `options()`, own config files or own
+  environment variables (`eco_get()` already reads `<PKG>_<NAME>`). An API key setting
+  holds the *name* of a keyring entry (default `API_<service>`, e.g. `API_openalex`),
+  read with `eco_key()` and checked with `eco_check_key()`; a package never stores keys.
+- **P9** `DESCRIPTION` MUST declare `R (>= 4.5)` (the ecosystem minimum; needed by
+  openalexEcosystemCore).
+- **P10** Exported functions MUST use these argument names for these meanings:
+  `project_folder` (the folder a package downloads into and builds from), `output`
+  (the folder or file a function writes), `corpus` (an input corpus folder),
+  `verbose` (messages, `TRUE`/`FALSE`), `progress` (progress bars), `overwrite`
+  (replace existing output), `workers`, `memory_limit`, `temp_dir`, `api_key`. The old
+  names `project_dir`, `out`, `out_dir`, `output_dir`, `corpus_dir`, `quiet`,
+  `temp_directory` and `delete_existing` are not used.
+- **P11** A package SHOULD ship agent skills (`SKILL.md`, the Agent Skills format) in
+  `inst/skills/<name>/`: usage scenarios of the package, alone and with other ecosystem
+  packages, naming the ecosystem's skills (root repository, `skills/`) in backticks
+  instead of repeating them. `<name>` is `openalex-<package name without openalex, in
+  lowercase>`, optionally followed by `-<topic>` (e.g. `openalex-pro`,
+  `openalex-importzenodo-update`). A test runs
+  `openalexEcosystemCore::expect_valid_skills()`. Users install skills with
+  `openalexEcosystemCore::skill_install()`
+  ([#7](https://github.com/openalexPro/openalexPro_Ecosystem/issues/7)).
 
 ## 7. Link table
 
@@ -248,8 +286,8 @@ source are read the same way.
   readers never have to check whether there is one.
 - **K4** `origin` and `target` MUST use one identifier form:
   - a record **in the corpus**: its `id` (§5);
-  - **outside** the corpus: a DOI as `https://doi.org/<doi>` (I6), a URL as is
-    (OpenAlex works as `https://openalex.org/W…`), else `<scheme>:<identifier>` with a
+  - **outside** the corpus: a DOI as `https://doi.org/<doi>` (I6), a URL as is,
+    an OpenAlex work as its bare ID (`W…`, I1), else `<scheme>:<identifier>` with a
     scheme from I7 other than `doi`, `url` and `openalex` (e.g. `isbn:9780000000000`,
     `arxiv:2101.00001`, `handle:10419/12345`, `pmid:12345678`).
 
@@ -278,8 +316,10 @@ A package can be more than one kind.
 - **A1** Inputs are read-only: a package MUST NOT write into an input corpus. Caches
   and outputs go into sibling folders of `<corpus>/` (as openalexAPI's `API/`).
 - **A2** A package MUST accept any corpus following §1–§7, not only openalexPro
-  output: ids of other writers (`zenodo:…`, `policy:cbd:…`) matched as in I2 (part
-  after the last `/`, case-insensitively, never assuming `https://openalex.org/W…`),
+  output: ids of other writers (`zenodo:…`, `policy:cbd:…`) and OpenAlex IDs in either
+  form (`W…`, or `https://openalex.org/W…` from standard 0.1) matched on the ID key
+  `openalexEcosystemCore::eco_id_key()` (the part after the last `/` without
+  `openalex:`, upper case; I2), never on the raw value,
   missing optional columns (e.g. no `abstract_inverted_index`), prefixed extra columns
   (ignored or passed through), works in several partitions (L5a), and no
   `_dataset.json` (D4).
@@ -322,6 +362,17 @@ See the published reports: <https://openalexpro.github.io/openalexPro_Ecosystem/
 
 ## Changes
 
+- **0.2** (2026-12-02) P11: package skills in `inst/skills/`
+  ([#7](https://github.com/openalexPro/openalexPro_Ecosystem/issues/7)).
+- **0.2** (2026-12-02) P10: common argument names (`project_folder`, `output`,
+  `corpus`, `verbose`, …); P3/P7/P7a take `output`
+  ([#8](https://github.com/openalexPro/openalexPro_Ecosystem/issues/8)).
+- **0.2** (2026-12-02) I1: OpenAlex IDs are bare (`W…`), not URLs, in line with the
+  other writers' ids; K4 and I7 follow. Readers match ids on `eco_id_key()` (A2), so
+  0.1 corpora with URLs still link
+  ([#8](https://github.com/openalexPro/openalexPro_Ecosystem/issues/8)).
+- **0.1** (2026-12-02) P8: settings and API keys via openalexEcosystemCore; P9: R ≥ 4.5
+  ([#8](https://github.com/openalexPro/openalexPro_Ecosystem/issues/8)).
 - **0.1** (2026-11-27) First draft; §8 for analysis and processing packages
   ([#5](https://github.com/openalexPro/openalexPro_Ecosystem/issues/5)). Decisions recorded in
   [#3](https://github.com/openalexPro/openalexPro_Ecosystem/issues/3). Revised after the

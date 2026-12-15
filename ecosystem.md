@@ -51,12 +51,12 @@ package whose `Imports:` pins tested minimums — not a git superproject.
 ├── openalexSnowball/           │
 ├── openalexVectorComp/         │
 ├── openalexAPI/                │  (beta; on r-universe since 0.1.6)
+├── openalexEcosystemCore/      │  (shared base package and the standard's checks)
 ├── openalexImportPolicy/       │  (private; formerly cnp)
 ├── openalexImportZenodo/       ┘  (alpha at most; public, not on r-universe)
 │
 ├── openalexImportIISD/         design only (APPROACH.md), no repository yet, ignored
 ├── openalexImportZotero/       design only (APPROACH.md), no repository yet, ignored
-├── pkg/openalexStandard/       tracked here: the standard's checks (on r-universe)
 ├── compliance/                 tracked here: published compliance reports
 ├── STANDARD.md                 tracked here: the corpus and package standard
 │
@@ -310,8 +310,8 @@ volume mount point, so it has no relative form.
 
 | Piece | Where | What |
 |---|---|---|
-| `openalexStandard` | `pkg/openalexStandard/` | R package: checks (`check_corpus()`, `check_annotation()`, `check_package()`, `compliance_report()`, `expect_compliant_corpus()`) and fix helpers (`use_compliance()`, `write_dataset_json()`, `write_links()`; skill `openalex-compliance-fix`). Install: `install.packages("openalexStandard", repos = c("https://openalexpro.r-universe.dev", getOption("repos")))` or `pak::pak("openalexPro/openalexPro_Ecosystem/pkg/openalexStandard")`. Its rule data must match STANDARD.md; its tests compare them. |
-| Daily reports | `.github/workflows/compliance.yml` | 00:00 UTC and on demand. Checks `main` and `dev` of every watched repository, **only** when the branch head, `STANDARD.md` or `pkg/openalexStandard` changed (`compliance/state.json`). Commits `compliance/<owner>/<repo>/<branch>.md|json` to `main` and deploys the site. |
+| `openalexEcosystemCore` | <https://github.com/openalexPro/openalexEcosystemCore> (clone: `openalexEcosystemCore/`) | R package: checks (`check_corpus()`, `check_annotation()`, `check_package()`, `compliance_report()`, `expect_compliant_corpus()`) and fix helpers (`use_compliance()`, `write_dataset_json()`, `write_links()`; skill `openalex-compliance-fix`). Install: `install.packages("openalexEcosystemCore", repos = c("https://openalexpro.r-universe.dev", getOption("repos")))` or `pak::pak("openalexPro/openalexEcosystemCore")`. Its rule data must match STANDARD.md; its tests compare them. |
+| Daily reports | `.github/workflows/compliance.yml` | 00:00 UTC and on demand. Checks `main` and `dev` of every watched repository, **only** when the branch head, `STANDARD.md` or `openalexEcosystemCore@main` changed (`compliance/state.json`). Commits `compliance/<owner>/<repo>/<branch>.md|json` to `main` and deploys the site. |
 | Report site | `compliance/` → <https://openalexpro.github.io/openalexPro_Ecosystem/> | Index of all reports. Private repositories show the status per rule only, also in the run's artifacts; their full report is only available locally (`make compliance`). |
 | PR check | `.github/workflows/compliance-check.yml` | Reusable workflow (`workflow_call`) for any package repository, org or third party: report in the job summary, fails on MUST rules. |
 | Local | `make compliance` | Reports for the local clones into `scratch/compliance/`, no commit. |
@@ -333,8 +333,10 @@ One-time setup: the secret `COMPLIANCE_READ_TOKEN` (fine-grained token, read-onl
 contents + metadata on the org's repositories, for private ones such as
 openalexImportPolicy), and Settings → Pages → Source: **GitHub Actions**.
 
-This repository is no longer only coordination files: `pkg/openalexStandard/` and
-`.github/` live here too, so that a rule, its check and the reports change together.
+This repository is no longer only coordination files: `STANDARD.md`, `compliance/` and
+`.github/` (the compliance workflows) live here too. The checker, openalexEcosystemCore,
+is its own repository (an independent clone like the other packages); its tests compare
+its rule data with this repository's STANDARD.md when run in a clone here.
 
 ---
 

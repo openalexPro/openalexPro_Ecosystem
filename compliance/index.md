@@ -4,7 +4,7 @@ title: openalexPro ecosystem compliance
 
 # openalexPro ecosystem compliance
 
-Packages checked against [STANDARD.md](https://github.com/openalexPro/openalexPro_Ecosystem/blob/main/STANDARD.md) by [openalexStandard](https://github.com/openalexPro/openalexPro_Ecosystem/tree/main/pkg/openalexStandard). Re-checked daily at 00:00 UTC when a branch, the standard or the checker changed.
+Packages checked against [STANDARD.md](https://github.com/openalexPro/openalexPro_Ecosystem/blob/main/STANDARD.md) by [openalexEcosystemCore](https://github.com/openalexPro/openalexPro_Ecosystem/tree/main/openalexEcosystemCore). Re-checked daily at 00:00 UTC when a branch, the standard or the checker changed.
 
 🔴 MUST fails · 🟡 SHOULD fails or needs review · 🟢 passes · ⚪ n/a or not checked
 
