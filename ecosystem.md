@@ -53,7 +53,8 @@ package whose `Imports:` pins tested minimums — not a git superproject.
 ├── openalexAPI/                │  (beta; on r-universe since 0.1.6)
 ├── openalexEcosystemCore/      │  (shared base package and the standard's checks)
 ├── openalexImportPolicy/       │  (private; formerly cnp)
-├── openalexImportZenodo/       ┘  (alpha at most; public, not on r-universe)
+├── openalexImportZenodo/       │  (alpha at most; public, not on r-universe)
+├── openalexQueryOpt/           ┘  (private; search-strategy development, counts only)
 │
 ├── openalexImportIISD/         design only (APPROACH.md), no repository yet, ignored
 ├── openalexImportZotero/       design only (APPROACH.md), no repository yet, ignored
@@ -146,6 +147,12 @@ OpenAlex's `/links`. Design in its `APPROACH.md`; download code copied (not move
 `~/GitHub/zenodo-openalex-collection`, which stays independent. Public, but no release yet: `main`
 holds only the design document, the code is on `dev` (`pak::pak("openalexPro/openalexImportZenodo@dev")`).
 No DOI, no pkgdown site, not on r-universe, the landing page or the org profile.
+
+**openalexQueryOpt is in early development, private.** Created 2026-12-15: develops, checks and
+documents OpenAlex search strategies using counts only (term contributions, key-paper recall, term
+suggestions, a precision sample, a PRISMA-S report for supplementary material). It writes no corpus,
+so it is a consumer without a prefix (D11 in its `APPROACH.md`). So far `qopt_query()` and
+`qopt_count()`; not on r-universe, the landing page or the org profile while private.
 
 `openalexStemCheck` and `openalexASReview` are still listed in `.gitignore` so they
 are never accidentally committed into the root repository. `make clone` is the
