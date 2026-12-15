@@ -97,6 +97,14 @@ to compare or filter the queries of one project
 A plain-text `abstract` may be written instead of, or as well as,
 `abstract_inverted_index`.
 
+OpenAlex sometimes repeats a word as a key of `abstract_inverted_index`
+(`{"the": [0, 3], …, "the": [4]}`; about 0.3 % of works). A writer that stores the
+index as a `MAP` MUST merge the positions of a repeated key into one entry; a writer
+that builds the index from text (as importers may) MUST likewise give each word one
+key. A reader of an index stored as JSON text MUST NOT cast it straight to `MAP`
+(DuckDB ≥ 2.0 fails the whole query, older versions silently drop positions): read
+the pairs with `json_each()`, as `openalexPro::oa_works_abstract_sql()` does.
+
 ## 3. `_dataset.json` — dataset marker
 
 One per `<corpus>/` folder. It identifies the folder as an ecosystem corpus, says who
