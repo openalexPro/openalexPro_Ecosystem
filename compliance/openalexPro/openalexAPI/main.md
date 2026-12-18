@@ -1,7 +1,7 @@
 # Compliance report: openalexAPI
 
 - **Verdict:** 🟢 compliant (0 MUST, 0 SHOULD to fix)
-- **Package:** openalexAPI 0.1.7 &middot; [openalexPro/openalexAPI](https://github.com/openalexPro/openalexAPI) @ main 4003a96
+- **Package:** openalexAPI 0.1.8 &middot; [openalexPro/openalexAPI](https://github.com/openalexPro/openalexAPI) @ main 98e5232
 - **Kind:** consumer
 - **Corpus:** not a writer or transformer: no corpus built
 - **Standard:** [STANDARD.md](https://github.com/openalexPro/openalexPro_Ecosystem/blob/main/STANDARD.md) 0.2 (checker openalexEcosystemCore 0.2.0)

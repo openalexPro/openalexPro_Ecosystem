@@ -1,10 +1,10 @@
 {
   "meta": {
     "package": "openalexPro",
-    "version": "0.21.0.9000",
+    "version": "0.22.0.9000",
     "repo": "openalexPro/openalexPro",
     "ref": "dev",
-    "commit": "ff8ebd46069cc094aa234b47fc79258ee3ac3047",
+    "commit": "94d5949be9753a8b7b37c35b8ff612e4c8f562a9",
     "standard": "0.2",
     "checker": "0.2.0",
     "kind": "writer",
@@ -284,8 +284,8 @@
     {
       "rule": "P8",
       "level": "MUST",
-      "status": "pass",
-      "evidence": "settings registered with eco_register()",
+      "status": "manual",
+      "evidence": "review environment variable and keyring reads (settings belong in eco_*, keys via eco_key()): `R/api_call.R:282`",
       "fix": ""
     },
     {

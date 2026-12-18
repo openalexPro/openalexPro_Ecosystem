@@ -1,7 +1,7 @@
 # Compliance report: openalexPro
 
 - **Verdict:** 🟢 compliant (0 MUST, 0 SHOULD to fix)
-- **Package:** openalexPro 0.21.0.9000 &middot; [openalexPro/openalexPro](https://github.com/openalexPro/openalexPro) @ dev ff8ebd4
+- **Package:** openalexPro 0.22.0.9000 &middot; [openalexPro/openalexPro](https://github.com/openalexPro/openalexPro) @ dev 94d5949
 - **Kind:** writer (prefix `oapro`)
 - **Corpus:** built with `oapro_example_corpus()`
 - **Standard:** [STANDARD.md](https://github.com/openalexPro/openalexPro_Ecosystem/blob/main/STANDARD.md) 0.2 (checker openalexEcosystemCore 0.2.0)
@@ -17,6 +17,7 @@ Nothing: every checked rule passes.
 The code cannot check these; a person has to.
 
 - 🟡 **Q2** (SHOULD): _query.json is enough to repeat the download. is `_query.json` enough to repeat the download? (review)
+- 🟡 **P8** (MUST): Settings and API keys via openalexEcosystemCore. review environment variable and keyring reads (settings belong in eco_*, keys via eco_key()): `R/api_call.R:282`
 
 <details markdown="1">
 <summary>All 55 rules</summary>
@@ -61,7 +62,7 @@ The code cannot check these; a person has to.
 | P6a | SHOULD | 🟢 pass | CITATION.cff; pkgdown (dev/main branches not checked) |  |
 | P7 | MUST | 🟢 pass | `oapro_example_corpus()` |  |
 | P7a | MUST | ⚪ n/a | applies to annotator |  |
-| P8 | MUST | 🟢 pass | settings registered with eco_register() |  |
+| P8 | MUST | 🟡 manual | review environment variable and keyring reads (settings belong in eco_*, keys via eco_key()): `R/api_call.R:282` |  |
 | P9 | MUST | 🟢 pass | `R (>= 4.5)` |  |
 | P10 | MUST | 🟢 pass | argument names follow P10 |  |
 | P11 | SHOULD | 🟢 pass | `openalex-pro` |  |

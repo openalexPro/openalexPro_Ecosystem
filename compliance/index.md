@@ -10,16 +10,16 @@ Packages checked against [STANDARD.md](https://github.com/openalexPro/openalexPr
 
 | Package | Branch | Verdict | MUST open | SHOULD open | Commit | |
 |---|---|---|---|---|---|---|
-| [openalexAPI](https://github.com/openalexPro/openalexAPI) | dev | [🟢 compliant](openalexPro/openalexAPI/dev.md) | 0 | 0 | `6fd8f1e` | ecosystem |
-| [openalexAPI](https://github.com/openalexPro/openalexAPI) | main | [🟢 compliant](openalexPro/openalexAPI/main.md) | 0 | 0 | `4003a96` | ecosystem |
+| [openalexAPI](https://github.com/openalexPro/openalexAPI) | dev | [🟢 compliant](openalexPro/openalexAPI/dev.md) | 0 | 0 | `02ef5dc` | ecosystem |
+| [openalexAPI](https://github.com/openalexPro/openalexAPI) | main | [🟢 compliant](openalexPro/openalexAPI/main.md) | 0 | 0 | `98e5232` | ecosystem |
 | [openalexConvert](https://github.com/openalexPro/openalexConvert) | dev | [🟢 compliant](openalexPro/openalexConvert/dev.md) | 0 | 0 | `2f37f0d` | ecosystem |
 | [openalexConvert](https://github.com/openalexPro/openalexConvert) | main | [🟢 compliant](openalexPro/openalexConvert/main.md) | 0 | 0 | `2df370f` | ecosystem |
 | [openalexEcosystemCore](https://github.com/openalexPro/openalexEcosystemCore) | dev | [⚪ error](openalexPro/openalexEcosystemCore/dev.md) |  |  | `94b03a0` | ecosystem |
 | [openalexEcosystemCore](https://github.com/openalexPro/openalexEcosystemCore) | main | [⚪ error](openalexPro/openalexEcosystemCore/main.md) |  |  | `ccc4dbb` | ecosystem |
 | [openalexImportZenodo](https://github.com/openalexPro/openalexImportZenodo) | dev | [🟡 compliant](openalexPro/openalexImportZenodo/dev.md) | 0 | 1 | `ec043cb` | ecosystem |
 | [openalexImportZenodo](https://github.com/openalexPro/openalexImportZenodo) | main | [⚪ error](openalexPro/openalexImportZenodo/main.md) |  |  | `63954f2` | ecosystem |
-| [openalexPro](https://github.com/openalexPro/openalexPro) | dev | [🟢 compliant](openalexPro/openalexPro/dev.md) | 0 | 0 | `ff8ebd4` | ecosystem |
-| [openalexPro](https://github.com/openalexPro/openalexPro) | main | [🟢 compliant](openalexPro/openalexPro/main.md) | 0 | 0 | `9c1fea2` | ecosystem |
+| [openalexPro](https://github.com/openalexPro/openalexPro) | dev | [🟢 compliant](openalexPro/openalexPro/dev.md) | 0 | 0 | `94d5949` | ecosystem |
+| [openalexPro](https://github.com/openalexPro/openalexPro) | main | [🟢 compliant](openalexPro/openalexPro/main.md) | 0 | 0 | `c4fdc4c` | ecosystem |
 | [openalexSnapshot](https://github.com/openalexPro/openalexSnapshot) | dev | [🔴 not compliant](openalexPro/openalexSnapshot/dev.md) | 1 | 0 | `4568b00` | ecosystem |
 | [openalexSnapshot](https://github.com/openalexPro/openalexSnapshot) | main | [🔴 not compliant](openalexPro/openalexSnapshot/main.md) | 1 | 0 | `80ac86f` | ecosystem |
 | [openalexSnowball](https://github.com/openalexPro/openalexSnowball) | dev | [🔴 not compliant](openalexPro/openalexSnowball/dev.md) | 1 | 0 | `14a0662` | ecosystem |
