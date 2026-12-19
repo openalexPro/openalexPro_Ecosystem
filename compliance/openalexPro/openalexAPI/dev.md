@@ -1,7 +1,7 @@
 # Compliance report: openalexAPI
 
 - **Verdict:** 🟢 compliant (0 MUST, 0 SHOULD to fix)
-- **Package:** openalexAPI 0.1.8.9000 &middot; [openalexPro/openalexAPI](https://github.com/openalexPro/openalexAPI) @ dev 02ef5dc
+- **Package:** openalexAPI 0.1.10.9000 &middot; [openalexPro/openalexAPI](https://github.com/openalexPro/openalexAPI) @ dev f42c40e
 - **Kind:** consumer
 - **Corpus:** not a writer or transformer: no corpus built
 - **Standard:** [STANDARD.md](https://github.com/openalexPro/openalexPro_Ecosystem/blob/main/STANDARD.md) 0.2 (checker openalexEcosystemCore 0.2.0)
@@ -19,7 +19,7 @@ The code cannot check these; a person has to.
 - 🟡 **L5a** (MUST): Deduplicating readers keep all partition values
 - 🟡 **L5c** (MUST): Readers accept mixed partition depths and keys
 - 🟡 **D4** (MUST): Readers work without _dataset.json
-- 🟡 **A1** (MUST): Inputs are read-only. review writes for targets inside the input corpus: `R/corpus.R:100`, `R/corpus.R:120`, `R/corpus.R:142`, `R/corpus.R:857`, `R/execute.R:183`, … (6 in all)
+- 🟡 **A1** (MUST): Inputs are read-only. review writes for targets inside the input corpus: `R/corpus.R:100`, `R/corpus.R:120`, `R/corpus.R:142`, `R/corpus.R:857`, `R/execute.R:186`, … (6 in all)
 - 🟡 **A2** (MUST): Accept any compliant corpus. no OpenAlex-only id patterns found; run it on a non-OpenAlex corpus
 - 🟡 **C1** (MUST): Non-OpenAlex records converted or reported
 
@@ -73,7 +73,7 @@ The code cannot check these; a person has to.
 | K1 | MUST | ⚪ n/a | applies to writer, transformer |  |
 | K2 | MUST | ⚪ n/a | applies to writer, transformer |  |
 | K4 | MUST | ⚪ n/a | applies to writer, transformer |  |
-| A1 | MUST | 🟡 manual | review writes for targets inside the input corpus: `R/corpus.R:100`, `R/corpus.R:120`, `R/corpus.R:142`, `R/corpus.R:857`, `R/execute.R:183`, … (6 in all) |  |
+| A1 | MUST | 🟡 manual | review writes for targets inside the input corpus: `R/corpus.R:100`, `R/corpus.R:120`, `R/corpus.R:142`, `R/corpus.R:857`, `R/execute.R:186`, … (6 in all) |  |
 | A2 | MUST | 🟡 manual | no OpenAlex-only id patterns found; run it on a non-OpenAlex corpus |  |
 | T1 | MUST | ⚪ n/a | applies to transformer |  |
 | T2 | MUST | ⚪ n/a | applies to transformer, annotator |  |
