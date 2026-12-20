@@ -14,11 +14,11 @@ Packages checked against [STANDARD.md](https://github.com/openalexPro/openalexPr
 | [openalexAPI](https://github.com/openalexPro/openalexAPI) | main | [🟢 compliant](openalexPro/openalexAPI/main.md) | 0 | 0 | `1dcb1cb` | ecosystem |
 | [openalexConvert](https://github.com/openalexPro/openalexConvert) | dev | [🟢 compliant](openalexPro/openalexConvert/dev.md) | 0 | 0 | `2f37f0d` | ecosystem |
 | [openalexConvert](https://github.com/openalexPro/openalexConvert) | main | [🟢 compliant](openalexPro/openalexConvert/main.md) | 0 | 0 | `2df370f` | ecosystem |
-| [openalexEcosystemCore](https://github.com/openalexPro/openalexEcosystemCore) | dev | [⚪ error](openalexPro/openalexEcosystemCore/dev.md) |  |  | `94b03a0` | ecosystem |
-| [openalexEcosystemCore](https://github.com/openalexPro/openalexEcosystemCore) | main | [⚪ error](openalexPro/openalexEcosystemCore/main.md) |  |  | `ccc4dbb` | ecosystem |
+| [openalexEcosystemCore](https://github.com/openalexPro/openalexEcosystemCore) | dev | [⚪ error](openalexPro/openalexEcosystemCore/dev.md) |  |  | `fac15d9` | ecosystem |
+| [openalexEcosystemCore](https://github.com/openalexPro/openalexEcosystemCore) | main | [⚪ error](openalexPro/openalexEcosystemCore/main.md) |  |  | `1aab83f` | ecosystem |
 | [openalexImportZenodo](https://github.com/openalexPro/openalexImportZenodo) | dev | [🟡 compliant](openalexPro/openalexImportZenodo/dev.md) | 0 | 1 | `ec043cb` | ecosystem |
 | [openalexImportZenodo](https://github.com/openalexPro/openalexImportZenodo) | main | [⚪ error](openalexPro/openalexImportZenodo/main.md) |  |  | `63954f2` | ecosystem |
-| [openalexPro](https://github.com/openalexPro/openalexPro) | dev | [🟢 compliant](openalexPro/openalexPro/dev.md) | 0 | 0 | `94d5949` | ecosystem |
+| [openalexPro](https://github.com/openalexPro/openalexPro) | dev | [🟢 compliant](openalexPro/openalexPro/dev.md) | 0 | 0 | `003235d` | ecosystem |
 | [openalexPro](https://github.com/openalexPro/openalexPro) | main | [🟢 compliant](openalexPro/openalexPro/main.md) | 0 | 0 | `c4fdc4c` | ecosystem |
 | [openalexSnapshot](https://github.com/openalexPro/openalexSnapshot) | dev | [🔴 not compliant](openalexPro/openalexSnapshot/dev.md) | 1 | 0 | `4568b00` | ecosystem |
 | [openalexSnapshot](https://github.com/openalexPro/openalexSnapshot) | main | [🔴 not compliant](openalexPro/openalexSnapshot/main.md) | 1 | 0 | `80ac86f` | ecosystem |

@@ -6,7 +6,7 @@
     "ref": "main",
     "commit": "80ac86f58e62279e188b00234e2049c59253547e",
     "standard": "0.2",
-    "checker": "0.2.0",
+    "checker": "0.3.0",
     "kind": "transformer",
     "prefix": "snapshot",
     "corpus": "no example corpus (P7)",

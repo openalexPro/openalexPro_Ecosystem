@@ -6,7 +6,7 @@
     "ref": "dev",
     "commit": "2f37f0d1f45a9887d2183399d12b515ecb8a5de7",
     "standard": "0.2",
-    "checker": "0.2.0",
+    "checker": "0.3.0",
     "kind": "consumer",
     "prefix": null,
     "corpus": "not a writer or transformer: no corpus built",

@@ -6,7 +6,7 @@
     "ref": "dev",
     "commit": "ec043cb46a7ebd3925af942adff81d5186d859d5",
     "standard": "0.2",
-    "checker": "0.2.0",
+    "checker": "0.3.0",
     "kind": "writer",
     "prefix": "zenodo",
     "corpus": "built with `zenodo_example_corpus()`",

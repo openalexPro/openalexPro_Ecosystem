@@ -4,7 +4,7 @@
 - **Package:** openalexVectorComp 0.4.0.9000 &middot; [openalexPro/openalexVectorComp](https://github.com/openalexPro/openalexVectorComp) @ dev 74d50d0
 - **Kind:** annotator (prefix `vectorcomp`)
 - **Corpus:** no example annotation (P7a)
-- **Standard:** [STANDARD.md](https://github.com/openalexPro/openalexPro_Ecosystem/blob/main/STANDARD.md) 0.2 (checker openalexEcosystemCore 0.2.0)
+- **Standard:** [STANDARD.md](https://github.com/openalexPro/openalexPro_Ecosystem/blob/main/STANDARD.md) 0.2 (checker openalexEcosystemCore 0.3.0)
 
 🔴 MUST fails · 🟡 SHOULD fails or needs review · 🟢 passes · ⚪ n/a or not checked
 
@@ -18,7 +18,7 @@
 
 **Fix:** export it: annotates a given corpus offline, returns the annotation folder
 
-<a href="https://github.com/openalexPro/openalexVectorComp/issues/new?title=Compliance%3A%20P7a%20%28MUST%29%20Exports%20%60%3Cprefix%3E_example_annotation%28out%2C%20corpus%29%60&body=%2A%2AP7a%2A%2A%20%28MUST%29%3A%20Exports%20%60%3Cprefix%3E_example_annotation%28out%2C%20corpus%29%60%0A-%20Found%3A%20no%20%60vectorcomp_example_annotation%28%29%60%20exported%0A-%20Fix%3A%20export%20it%3A%20annotates%20a%20given%20corpus%20offline%2C%20returns%20the%20annotation%20folder%0A-%20Rule%3A%20https%3A%2F%2Fgithub.com%2FopenalexPro%2FopenalexPro_Ecosystem%2Fblob%2Fmain%2FSTANDARD.md%236-package-requirements%0A%0AChecked%3A%20openalexVectorComp%200.4.0.9000%20%40%20dev%2074d50d0%2C%20STANDARD.md%200.2%2C%20openalexEcosystemCore%200.2.0%0AReport%3A%20https%3A%2F%2Fopenalexpro.github.io%2FopenalexPro_Ecosystem%2FopenalexPro%2FopenalexVectorComp%2Fdev.html&labels=compliance" style="display:inline-block;padding:4px 12px;border:1px solid #cf222e;border-radius:6px;background:#cf222e;color:#fff;text-decoration:none;font-weight:600">Open issue</a>
+<a href="https://github.com/openalexPro/openalexVectorComp/issues/new?title=Compliance%3A%20P7a%20%28MUST%29%20Exports%20%60%3Cprefix%3E_example_annotation%28out%2C%20corpus%29%60&body=%2A%2AP7a%2A%2A%20%28MUST%29%3A%20Exports%20%60%3Cprefix%3E_example_annotation%28out%2C%20corpus%29%60%0A-%20Found%3A%20no%20%60vectorcomp_example_annotation%28%29%60%20exported%0A-%20Fix%3A%20export%20it%3A%20annotates%20a%20given%20corpus%20offline%2C%20returns%20the%20annotation%20folder%0A-%20Rule%3A%20https%3A%2F%2Fgithub.com%2FopenalexPro%2FopenalexPro_Ecosystem%2Fblob%2Fmain%2FSTANDARD.md%236-package-requirements%0A%0AChecked%3A%20openalexVectorComp%200.4.0.9000%20%40%20dev%2074d50d0%2C%20STANDARD.md%200.2%2C%20openalexEcosystemCore%200.3.0%0AReport%3A%20https%3A%2F%2Fopenalexpro.github.io%2FopenalexPro_Ecosystem%2FopenalexPro%2FopenalexVectorComp%2Fdev.html&labels=compliance" style="display:inline-block;padding:4px 12px;border:1px solid #cf222e;border-radius:6px;background:#cf222e;color:#fff;text-decoration:none;font-weight:600">Open issue</a>
 
 
 ## To review

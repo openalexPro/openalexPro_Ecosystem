@@ -6,7 +6,7 @@
     "ref": "main",
     "commit": "7ea49ede9a7c7d4f77d7583132a00b15e026d0ab",
     "standard": "0.2",
-    "checker": "0.2.0",
+    "checker": "0.3.0",
     "kind": "annotator",
     "prefix": "vectorcomp",
     "corpus": "no example annotation (P7a)",

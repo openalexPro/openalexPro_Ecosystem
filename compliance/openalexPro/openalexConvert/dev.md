@@ -4,7 +4,7 @@
 - **Package:** openalexConvert 0.2.0.9000 &middot; [openalexPro/openalexConvert](https://github.com/openalexPro/openalexConvert) @ dev 2f37f0d
 - **Kind:** consumer
 - **Corpus:** not a writer or transformer: no corpus built
-- **Standard:** [STANDARD.md](https://github.com/openalexPro/openalexPro_Ecosystem/blob/main/STANDARD.md) 0.2 (checker openalexEcosystemCore 0.2.0)
+- **Standard:** [STANDARD.md](https://github.com/openalexPro/openalexPro_Ecosystem/blob/main/STANDARD.md) 0.2 (checker openalexEcosystemCore 0.3.0)
 
 🔴 MUST fails · 🟡 SHOULD fails or needs review · 🟢 passes · ⚪ n/a or not checked
 

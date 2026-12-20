@@ -6,7 +6,7 @@
     "ref": "dev",
     "commit": "14a066239a36232b495a2e0bac67e7486c521592",
     "standard": "0.2",
-    "checker": "0.2.0",
+    "checker": "0.3.0",
     "kind": "transformer",
     "prefix": "snowball",
     "corpus": "no example corpus (P7)",

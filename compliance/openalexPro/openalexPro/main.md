@@ -4,7 +4,7 @@
 - **Package:** openalexPro 0.22.0 &middot; [openalexPro/openalexPro](https://github.com/openalexPro/openalexPro) @ main c4fdc4c
 - **Kind:** writer (prefix `oapro`)
 - **Corpus:** built with `oapro_example_corpus()`
-- **Standard:** [STANDARD.md](https://github.com/openalexPro/openalexPro_Ecosystem/blob/main/STANDARD.md) 0.2 (checker openalexEcosystemCore 0.2.0)
+- **Standard:** [STANDARD.md](https://github.com/openalexPro/openalexPro_Ecosystem/blob/main/STANDARD.md) 0.2 (checker openalexEcosystemCore 0.3.0)
 
 🔴 MUST fails · 🟡 SHOULD fails or needs review · 🟢 passes · ⚪ n/a or not checked
 

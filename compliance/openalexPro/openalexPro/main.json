@@ -6,7 +6,7 @@
     "ref": "main",
     "commit": "c4fdc4c3d44636f8d5638641444b53ef95365cf0",
     "standard": "0.2",
-    "checker": "0.2.0",
+    "checker": "0.3.0",
     "kind": "writer",
     "prefix": "oapro",
     "corpus": "built with `oapro_example_corpus()`",
