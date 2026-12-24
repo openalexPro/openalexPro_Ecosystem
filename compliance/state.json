@@ -1,9 +1,9 @@
 {
   "openalexPro/openalexAPI@dev": {
-    "commit": "f42c40e2b2f2777f7b6918df0ba14b81b1860c68",
+    "commit": "831fe2e8bfaa4a3e7bb6dcf8d1d53d7a5450703f",
     "standard": "9dcd78526a0b434ead929e5fea9a34266072a63c",
     "checker": "1aab83f1eabf",
-    "deps": "003235d4c64d-f42c40e2b2f2",
+    "deps": "003235d4c64d-831fe2e8bfaa",
     "verdict": "compliant"
   },
   "openalexPro/openalexAPI@main": {
@@ -17,7 +17,7 @@
     "commit": "2f37f0d1f45a9887d2183399d12b515ecb8a5de7",
     "standard": "9dcd78526a0b434ead929e5fea9a34266072a63c",
     "checker": "1aab83f1eabf",
-    "deps": "003235d4c64d-f42c40e2b2f2",
+    "deps": "003235d4c64d-831fe2e8bfaa",
     "verdict": "compliant"
   },
   "openalexPro/openalexConvert@main": {
@@ -31,7 +31,7 @@
     "commit": "fac15d9141f5127f7dd65d315c36e4d7eaf94abc",
     "standard": "9dcd78526a0b434ead929e5fea9a34266072a63c",
     "checker": "1aab83f1eabf",
-    "deps": "003235d4c64d-f42c40e2b2f2",
+    "deps": "003235d4c64d-831fe2e8bfaa",
     "verdict": "error"
   },
   "openalexPro/openalexEcosystemCore@main": {
@@ -45,7 +45,7 @@
     "commit": "ec043cb46a7ebd3925af942adff81d5186d859d5",
     "standard": "9dcd78526a0b434ead929e5fea9a34266072a63c",
     "checker": "1aab83f1eabf",
-    "deps": "003235d4c64d-f42c40e2b2f2",
+    "deps": "003235d4c64d-831fe2e8bfaa",
     "verdict": "compliant"
   },
   "openalexPro/openalexImportZenodo@main": {
@@ -59,7 +59,7 @@
     "commit": "003235d4c64d3b85c5bde113318f4db405d22614",
     "standard": "9dcd78526a0b434ead929e5fea9a34266072a63c",
     "checker": "1aab83f1eabf",
-    "deps": "003235d4c64d-f42c40e2b2f2",
+    "deps": "003235d4c64d-831fe2e8bfaa",
     "verdict": "compliant"
   },
   "openalexPro/openalexPro@main": {
@@ -73,7 +73,7 @@
     "commit": "4568b007e9644807dc7dbebb766b2a8c2f585b71",
     "standard": "9dcd78526a0b434ead929e5fea9a34266072a63c",
     "checker": "1aab83f1eabf",
-    "deps": "003235d4c64d-f42c40e2b2f2",
+    "deps": "003235d4c64d-831fe2e8bfaa",
     "verdict": "not compliant"
   },
   "openalexPro/openalexSnapshot@main": {
@@ -87,7 +87,7 @@
     "commit": "14a066239a36232b495a2e0bac67e7486c521592",
     "standard": "9dcd78526a0b434ead929e5fea9a34266072a63c",
     "checker": "1aab83f1eabf",
-    "deps": "003235d4c64d-f42c40e2b2f2",
+    "deps": "003235d4c64d-831fe2e8bfaa",
     "verdict": "not compliant"
   },
   "openalexPro/openalexSnowball@main": {
@@ -101,7 +101,7 @@
     "commit": "74d50d001d903d12b5bcaba0987451b9b925ef41",
     "standard": "9dcd78526a0b434ead929e5fea9a34266072a63c",
     "checker": "1aab83f1eabf",
-    "deps": "003235d4c64d-f42c40e2b2f2",
+    "deps": "003235d4c64d-831fe2e8bfaa",
     "verdict": "not compliant"
   },
   "openalexPro/openalexVectorComp@main": {

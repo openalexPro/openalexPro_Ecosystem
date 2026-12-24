@@ -1,10 +1,10 @@
 {
   "meta": {
     "package": "openalexAPI",
-    "version": "0.1.10.9000",
+    "version": "0.1.11",
     "repo": "openalexPro/openalexAPI",
     "ref": "dev",
-    "commit": "f42c40e2b2f2777f7b6918df0ba14b81b1860c68",
+    "commit": "831fe2e8bfaa4a3e7bb6dcf8d1d53d7a5450703f",
     "standard": "0.2",
     "checker": "0.3.0",
     "kind": "consumer",

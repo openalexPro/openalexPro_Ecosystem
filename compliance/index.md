@@ -10,7 +10,7 @@ Packages checked against [STANDARD.md](https://github.com/openalexPro/openalexPr
 
 | Package | Branch | Verdict | MUST open | SHOULD open | Commit | |
 |---|---|---|---|---|---|---|
-| [openalexAPI](https://github.com/openalexPro/openalexAPI) | dev | [🟢 compliant](openalexPro/openalexAPI/dev.md) | 0 | 0 | `f42c40e` | ecosystem |
+| [openalexAPI](https://github.com/openalexPro/openalexAPI) | dev | [🟢 compliant](openalexPro/openalexAPI/dev.md) | 0 | 0 | `831fe2e` | ecosystem |
 | [openalexAPI](https://github.com/openalexPro/openalexAPI) | main | [🟢 compliant](openalexPro/openalexAPI/main.md) | 0 | 0 | `1dcb1cb` | ecosystem |
 | [openalexConvert](https://github.com/openalexPro/openalexConvert) | dev | [🟢 compliant](openalexPro/openalexConvert/dev.md) | 0 | 0 | `2f37f0d` | ecosystem |
 | [openalexConvert](https://github.com/openalexPro/openalexConvert) | main | [🟢 compliant](openalexPro/openalexConvert/main.md) | 0 | 0 | `2df370f` | ecosystem |
